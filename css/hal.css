@@ -30,7 +30,6 @@
   --illustration-bg: #d3efde;      /* Illustration Card background (not a variable in Figma yet) */
   --field-border: #c2c2c2;         /* donation form fields (not a variable in Figma yet) */
   --placeholder: #808080;
-  --neutral-300: #c8c6bc;          /* neutral/300: icon button hover line on light backgrounds */
   --neutral-100: #eceae4;          /* neutral/100: nav background on light header, button/secondary/bg */
   --text-tertiary: #6b6b6b;        /* text/tertiary: breadcrumbs, gallery caption description */
   --text-caption: var(--text-tertiary);
@@ -284,17 +283,21 @@ input { font: inherit; }
 .site-header .theme-light, .site-header .theme-dark { transition: opacity .3s ease-in-out; }
 .site-header .theme-dark { position: absolute; }
 .site-header__logo { position: relative; }
-.site-header__search { position: relative; border: 1px solid var(--stroke-line); transition: border-color .3s ease-in-out; }
+.site-header__search { position: relative; border: 1px solid var(--stroke-line); transition: border-color .3s ease-in-out, background-color .3s ease-in-out; }
 .site-header__search img { position: absolute; top: 50%; left: 50%; translate: -50% -50%; }
 .site-header .theme-dark { opacity: 0; }
 .site-header.on-dark .theme-dark { opacity: 1; }
 .site-header.on-dark .theme-light { opacity: 0; }
 .site-header.on-dark .site-header__search { border-color: rgba(255, 255, 255, .2); }   /* icon-button/outline/border: white 20% */
-/* Hover (Icon Outline Button, Figma 159-595): on light backgrounds (Type=Inverse) the line becomes
-   neutral/300 #C8C6BC; on dark backgrounds (Type=Default) it becomes solid white. */
+/* Hover (Icon Outline Button, Figma 159-595):
+   light backgrounds (Type=Inverse) — the button gets the bg/accent fill, the line stays stroke/line;
+   dark backgrounds (Type=Default) — the button turns solid white, no line, and the icon turns dark. */
 @media (hover: hover) {
-  .site-header__search:hover { border-color: var(--neutral-300); }
-  .site-header.on-dark .site-header__search:hover { border-color: var(--neutral-0); }
+  .site-header__search:hover { background-color: var(--bg-accent); }
+  .site-header.on-dark .site-header__search:hover { background-color: var(--neutral-0); border-color: var(--neutral-0); }
+  .site-header.on-dark .site-header__search:hover .theme-dark { opacity: 0; }
+  .site-header.on-dark .site-header__search:hover .theme-light { opacity: 1; }
+}
 }
 .site-header__logo .theme-dark { top: 0; left: .1rem; }
 /* Navigation pill: white; over light sections it also gets the thin line so it doesn't melt into the page */
