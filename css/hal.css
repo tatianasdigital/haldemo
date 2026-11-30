@@ -1194,11 +1194,12 @@ textarea.form-field__input {
 .site-footer__brand { width: 29.7rem; display: flex; flex-direction: column; align-items: flex-start; gap: 3.2rem; }
 .site-footer__message { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; }
 .site-footer__nav { width: 61.8rem; display: flex; align-items: flex-start; gap: var(--grid-gutter); }
-.footer-col { width: 19.2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+.footer-col { flex: none; width: 19.2rem; display: flex; flex-direction: column; gap: 1.2rem; }   /* columns keep their width (Figma: 192, 192, 200 + gaps — a little wider than the 618 nav) */
 .footer-col--stack { gap: 4rem; }
 .footer-col:last-child { width: 20rem; }
 .footer-col__block { display: flex; flex-direction: column; gap: 1.2rem; }
-.footer-col__links { display: flex; flex-direction: column; gap: .8rem; color: var(--text-hint); }
+.footer-col__links { display: flex; flex-direction: column; gap: 1.2rem; color: var(--text-hint); }
+.footer-col:first-child .footer-col__links { width: 20rem; }   /* Get support: long links wrap at 200, as in Figma */
 .footer-col__accent { display: inline-flex; align-items: center; gap: .4rem; color: var(--text-accent); }
 .footer-col__accent img { width: 1.2rem; height: 1.6rem; margin: .2rem .4rem; }
 .site-footer__contact { width: 29.7rem; display: flex; flex-direction: column; gap: 4rem; }
