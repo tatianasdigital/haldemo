@@ -119,6 +119,7 @@ input { font: inherit; }
 .t-body-m { font-size: 1.6rem; font-weight: 500; line-height: 1.2; }   /* Body/M */
 .t-body-s { font-size: 1.4rem; font-weight: 500; line-height: 1.1; }   /* Body/S */
 .t-ui-m   { font-size: 1.4rem; font-weight: 600; line-height: 1; }     /* UI/M, Button/M */
+.t-ui-l   { font-size: 1.6rem; font-weight: 600; line-height: 1.2; }   /* 16 SemiBold, 120% (Highlight Chips; no text style in Figma yet) */
 .t-ui-s   { font-size: 1.3rem; font-weight: 600; line-height: 1; }     /* UI/S */
 
 /* ---------- Marker (green square 8 in a 12 box) ---------- */
@@ -1327,7 +1328,7 @@ textarea.form-field__input {
 .program-card .tag-list { margin-top: auto; padding: .4rem 0; }   /* tags sit at the bottom in a stretched card */
 
 /* =====================================================================
-   HIGHLIGHT CHIPS — one centred row of short facts (Figma 327-5957): marker + text (Body/M),
+   HIGHLIGHT CHIPS — one centred row of short facts (Figma 327-5957): marker + text (16 SemiBold),
    no background and no stroke, so they never look like buttons. Item 43 high (12 + text + 12),
    12 between marker and text and 12 between items, 24 below the row.
    Wraps to a second centred line if it does not fit.
