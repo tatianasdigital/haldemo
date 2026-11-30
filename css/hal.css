@@ -1327,15 +1327,16 @@ textarea.form-field__input {
 .program-card .tag-list { margin-top: auto; padding: .4rem 0; }   /* tags sit at the bottom in a stretched card */
 
 /* =====================================================================
-   HIGHLIGHT CHIPS — one centred row of short facts (Figma 327-5957): marker + text (UI/M),
-   no background and no stroke, so they never look like buttons. Item 38 high, 8 between marker
-   and text and 8 between items, 24 below the row. Wraps to a second centred line if it does not fit.
+   HIGHLIGHT CHIPS — one centred row of short facts (Figma 327-5957): marker + text (Body/M),
+   no background and no stroke, so they never look like buttons. Item 43 high (12 + text + 12),
+   12 between marker and text and 12 between items, 24 below the row.
+   Wraps to a second centred line if it does not fit.
    ===================================================================== */
 .highlight-chips {
   margin: 0; padding: 0 var(--page-pad) 2.4rem; list-style: none;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .8rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.2rem;
 }
-.highlight-chips__item { height: 3.8rem; display: inline-flex; align-items: center; gap: .8rem; white-space: nowrap; color: var(--text-primary); }
+.highlight-chips__item { padding: 1.2rem 0; display: inline-flex; align-items: center; gap: 1.2rem; white-space: nowrap; color: var(--text-primary); }
 
 /* =====================================================================
    IMAGE HIGHLIGHTS — static photo 1260 × 660 (12 columns, the whole container), radius image/M.
