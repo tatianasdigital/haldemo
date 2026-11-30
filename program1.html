@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Life Skills &amp; Street Smarts — Healthy Aligned Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/hal.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- HEADER (global) · Theme = Light -->
+<header class="site-header site-header--light" data-site-header>
+  <div class="site-header__start">
+    <a class="site-header__logo" href="./"><img class="theme-light" src="assets/img/logo-dark.svg" alt="Healthy Aligned Living" width="130" height="52"><img class="theme-dark" src="assets/img/logo.svg" alt="" width="130" height="52"></a>
+  </div>
+    <!-- Main navigation. Top-level items are NOT links: each one only opens its dropdown
+         (hover with a mouse; click / Enter / Space on touch and keyboard).
+         WordPress: every top-level item has its own dropdown — link list + optional promo card
+         (image, title, button). For now all five dropdowns share the same placeholder content. -->
+    <nav class="site-header__nav" aria-label="Main">
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-1">Get support<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-1">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="programs.html">All programs</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=recovery">Recovery &amp; Emotional Support</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=growth">Personal Growth &amp; Life Skills</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=health">Health &amp; Wellbeing</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=community">Community &amp; Practical Support</a></li>
+            <li><a class="nav-dropdown__link nav-dropdown__link--urgent" href="#">Urgent help<img src="assets/icons/flash.svg" alt="" width="12" height="16"></a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-get-support.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Find the right program</p>
+            <a class="btn btn--white promo-card__btn" href="programs.html">All programs</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-2">Learn &amp; Grow<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-2">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="#">HAL Blog</a></li>
+            <li><a class="nav-dropdown__link" href="#">Youth Stories</a></li>
+            <li><a class="nav-dropdown__link" href="#">Podcast — Aligned Voices</a></li>
+            <li><a class="nav-dropdown__link" href="#">RiseWell App</a></li>
+            <li><a class="nav-dropdown__link" href="#">Free Educational Resources</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-learn-grow.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Faces &amp; Stories</p>
+            <a class="btn btn--white promo-card__btn" href="#">Explore stories</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-3">Get to know us<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-3">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="#">About us</a></li>
+            <li><a class="nav-dropdown__link" href="#">Our Space</a></li>
+            <li><a class="nav-dropdown__link" href="collaboration.html">Our Collaborators</a></li>
+            <li><a class="nav-dropdown__link" href="#">Impact &amp; Annual Reports</a></li>
+            <li><a class="nav-dropdown__link" href="#">Community Events</a></li>
+            <li><a class="nav-dropdown__link" href="#">For Parents &amp; Professionals</a></li>
+            <li><a class="nav-dropdown__link" href="#contact" data-modal-open="contact">Contact us</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-get-to-know-us.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">It all starts with people</p>
+            <a class="btn btn--white promo-card__btn" href="#">Discover HAL</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-4">Get involved<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-4">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="index.html#donate">Donate</a></li>
+            <li><a class="nav-dropdown__link" href="#">Volunteer</a></li>
+            <li><a class="nav-dropdown__link" href="#">Become a Mentor</a></li>
+            <li><a class="nav-dropdown__link" href="collaboration.html">Become a Collaborator</a></li>
+            <li><a class="nav-dropdown__link" href="#contact" data-modal-open="contact">Contact us</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-get-involved.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Be part of something bigger</p>
+            <a class="btn btn--white promo-card__btn" href="#">Discover volunteering</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-5">Shop<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-5">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="#">Our Merch</a></li>
+            <li><a class="nav-dropdown__link" href="#">HAL Book</a></li>
+            <li><a class="nav-dropdown__link" href="#">My Account</a></li>
+            <li><a class="nav-dropdown__link" href="#">Orders &amp; Delivery</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-shop.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Shop &amp; Support HAL</p>
+            <a class="btn btn--white promo-card__btn" href="#">Visit our store</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  <div class="site-header__end">
+    <button class="icon-btn site-header__search" type="button" aria-label="Search"><img class="theme-light" src="assets/icons/search-dark.svg" alt="" width="20" height="20"><img class="theme-dark" src="assets/icons/search.svg" alt="" width="20" height="20"></button>
+    <a class="btn btn--primary" href="./#donate">Donate</a>
+  </div>
+    <div class="nav-overlay" aria-hidden="true"></div>
+</header>
+
+<main>
+
+  <!-- PAGE HERO (block) -->
+  <section class="page-hero" id="page-hero">
+    <div class="page-hero__titles">
+      <nav class="breadcrumbs" aria-label="Breadcrumbs">
+        <ol>
+          <li><a href="./">Home</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><span aria-current="page">Life Skills &amp; Street Smarts</span></li>
+        </ol>
+      </nav>
+      <h1 class="page-hero__title t-h1" data-split>Life Skills<br>&amp; Street Smarts</h1>
+      <p class="page-hero__subtitle t-body-m">Real-world skills. Better decisions. More confidence.</p>
+    </div>
+    <div class="actions actions--tight">
+      <a class="btn btn--primary" href="#join" data-modal-open="join">Join the program</a>
+      <a class="btn btn--secondary" href="#contact" data-modal-open="contact">Contact us</a>
+    </div>
+  </section>
+
+  <!-- IMAGE HIGHLIGHTS (block) · chips on top (Figma 331-7666) — static photo 1260 × 660 (12 columns),
+       radius image/M, no zoom. A dark gradient at the top of the photo (black 30% → 0, 298 high);
+       on it one centred row of chips, 27 from the top, 12 between chips.
+       The photo appears after the page title, then the chips one after another, left to right. -->
+  <section class="image-highlights image-highlights--chips-top">
+    <div class="image-highlights__reveal" data-reveal-item>
+      <div class="image-highlights__media">
+        <img src="assets/img/program-highlights-2.jpg" alt="Young people talking and laughing in a group">
+        <div class="image-highlights__shade" aria-hidden="true"></div>
+        <ul class="image-highlights__chips" data-reveal>
+          <li class="chip"><span class="marker" aria-hidden="true"></span>For Teenagers &amp; Young adults</li>
+          <li class="chip"><span class="marker" aria-hidden="true"></span>Free for everyone</li>
+          <li class="chip"><span class="marker" aria-hidden="true"></span>Safe &amp; supportive</li>
+          <li class="chip"><span class="marker" aria-hidden="true"></span>No judgment</li>
+          <li class="chip"><span class="marker" aria-hidden="true"></span>Confidential</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="spacer spacer--s" aria-hidden="true"></div>
+
+  <!-- INTRO STATEMENT (block) -->
+  <section class="intro-statement" id="intro-statement">
+    <div class="intro-statement__content">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>About the program</p>
+      <p class="intro-statement__text t-intro" data-split>In this program, you'll learn practical life skills, build confidence, and gain the knowledge you need to navigate everyday challenges and real-world situations.</p>
+    </div>
+  </section>
+
+  <!-- CARDS (block) · Who Is This Program For? (Figma 327-6711) — 4 columns × 2 rows, 24 between cards.
+       Cards are of two kinds and can go in any order: text card (who-card--text: beige, centred text,
+       marker bottom right) and photo card (who-card--image). Cards appear one by one on scroll. -->
+  <section class="who">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Find your fit</p>
+      <h2 class="section-head__title t-h2" data-split>Who Is This Program For?</h2>
+    </div>
+    <ul class="who__grid" data-reveal>
+      <li class="who-card who-card--text"><p class="who-card__title t-body-m">Anyone facing new challenges or life changes</p><span class="marker" aria-hidden="true"></span></li>
+      <li class="who-card who-card--image"><img src="assets/img/program-who-1.jpg" alt="Young man sitting by a wall, deep in thought"></li>
+      <li class="who-card who-card--text"><p class="who-card__title t-body-m">Young people looking to build confidence</p><span class="marker" aria-hidden="true"></span></li>
+      <li class="who-card who-card--image"><img src="assets/img/program-who-2.jpg" alt="Young woman explaining something with her hand"></li>
+      <li class="who-card who-card--image"><img src="assets/img/program-who-3.jpg" alt="Young woman with curly hair looking aside"></li>
+      <li class="who-card who-card--text"><p class="who-card__title t-body-m">Anyone who wants practical skills for everyday life</p><span class="marker" aria-hidden="true"></span></li>
+      <li class="who-card who-card--image"><img src="assets/img/program-who-4.jpg" alt="Young man cooking in a kitchen"></li>
+      <li class="who-card who-card--text"><p class="who-card__title t-body-m">Those preparing for independent living</p><span class="marker" aria-hidden="true"></span></li>
+    </ul>
+  </section>
+
+  <!-- CARD GRID (block) · Illustration Card, horizontal — cards in one 832 column (Figma 228-4712).
+       Each card: title on the left (402), checklist on the right. Each card has its own illustration
+       (learn-card__mascot) beside it, on the left or right side (--left / --right, the right one is mirrored).
+       The illustration appears only while the cursor is on its card and hides when the cursor leaves
+       (mouse devices only, CSS :hover). Cards appear one by one on scroll ([data-reveal]). -->
+  <section class="cards cards--accent learn">
+    <div class="section-head section-head--narrow">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Real-world skills for life</p>
+      <h2 class="section-head__title t-h2" data-split>What You'll Learn</h2>
+      <p class="section-head__text t-body-m">We teach the real-world skills that schools often miss — and that every young person deserves to know.</p>
+    </div>
+    <div class="learn__list" data-reveal>
+      <article class="learn-card">
+        <h3 class="learn-card__title t-h5">Money &amp; Financial Independence</h3>
+        <ul class="learn-card__points t-body-m"><li><span class="learn-card__marker" aria-hidden="true"></span>Budgeting and managing money.</li><li><span class="learn-card__marker" aria-hidden="true"></span>Understanding everyday financial decisions.</li></ul>
+        <img class="learn-card__mascot learn-card__mascot--left" src="assets/img/learn-x.svg" alt="" width="218" height="222">
+      </article>
+      <article class="learn-card">
+        <h3 class="learn-card__title t-h5">Career &amp; Communication</h3>
+        <ul class="learn-card__points t-body-m"><li><span class="learn-card__marker" aria-hidden="true"></span>Job readiness.</li><li><span class="learn-card__marker" aria-hidden="true"></span>Workplace communication.</li><li><span class="learn-card__marker" aria-hidden="true"></span>Preparing for professional opportunities.</li></ul>
+        <img class="learn-card__mascot learn-card__mascot--right" src="assets/img/learn-x.svg" alt="" width="218" height="222">
+      </article>
+      <article class="learn-card">
+        <h3 class="learn-card__title t-h5">Rights &amp; Self-Advocacy</h3>
+        <ul class="learn-card__points t-body-m"><li><span class="learn-card__marker" aria-hidden="true"></span>Understanding your rights.</li><li><span class="learn-card__marker" aria-hidden="true"></span>Speaking up for yourself.</li><li><span class="learn-card__marker" aria-hidden="true"></span>Knowing where to seek help and support.</li></ul>
+        <img class="learn-card__mascot learn-card__mascot--left" src="assets/img/learn-x.svg" alt="" width="218" height="222">
+      </article>
+      <article class="learn-card">
+        <h3 class="learn-card__title t-h5">Personal Safety &amp; Smart Decisions</h3>
+        <ul class="learn-card__points t-body-m"><li><span class="learn-card__marker" aria-hidden="true"></span>Street smarts and personal safety.</li><li><span class="learn-card__marker" aria-hidden="true"></span>Peer pressure, bullying, and gang influence.</li><li><span class="learn-card__marker" aria-hidden="true"></span>Setting boundaries and recognizing risky situations.</li></ul>
+        <img class="learn-card__mascot learn-card__mascot--right" src="assets/img/learn-x.svg" alt="" width="218" height="222">
+      </article>
+    </div>
+  </section>
+
+  <!-- TABS SHOWCASE (block) -->
+  <section class="tabs-showcase">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Skills in action</p>
+      <h2 class="section-head__title t-h2" data-split>What You'll Be Ready For</h2>
+    </div>
+    <div class="tabs-showcase__body" data-tabs>
+      <div class="tabs-showcase__side">
+      <div class="tabs-showcase__list" role="tablist" aria-label="Situations" aria-orientation="vertical">
+        <button class="tab-item t-h6 is-active" type="button" role="tab" id="situation-tab-1" aria-controls="situation-1" aria-selected="true" tabindex="0"><img class="tab-item__caret caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20">Getting your first job</button>
+        <button class="tab-item t-h6" type="button" role="tab" id="situation-tab-2" aria-controls="situation-2" aria-selected="false" tabindex="-1"><img class="tab-item__caret caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20">Handling difficult conversations</button>
+        <button class="tab-item t-h6" type="button" role="tab" id="situation-tab-3" aria-controls="situation-3" aria-selected="false" tabindex="-1"><img class="tab-item__caret caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20">Taking care of yourself</button>
+        <button class="tab-item t-h6" type="button" role="tab" id="situation-tab-4" aria-controls="situation-4" aria-selected="false" tabindex="-1"><img class="tab-item__caret caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20">Speaking up for yourself</button>
+        <button class="tab-item t-h6" type="button" role="tab" id="situation-tab-5" aria-controls="situation-5" aria-selected="false" tabindex="-1"><img class="tab-item__caret caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20">Managing your first paycheck</button>
+        <button class="tab-item t-h6" type="button" role="tab" id="situation-tab-6" aria-controls="situation-6" aria-selected="false" tabindex="-1"><img class="tab-item__caret caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20">Renting your first apartment</button>
+      </div>
+      </div>
+      <div class="tab-panels">
+      <div class="tab-panel is-active" role="tabpanel" id="situation-1" aria-labelledby="situation-tab-1">
+        <div class="tab-panel__head">
+          <p class="tab-panel__label">Situation</p>
+          <h3 class="tab-panel__title t-h5">Getting your first job</h3>
+        </div>
+        <div class="tab-panel__media">
+          <div class="tab-panel__photo"><div class="tab-panel__photo-inner"><img src="assets/img/situation-1.jpg" alt="Young man talking at a job interview"></div></div>
+          <ul class="tab-panel__chips"><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to write a standout resume?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to ace a job interview?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to spot a job scam?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>What to expect from your first job?</li></ul>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="situation-2" aria-labelledby="situation-tab-2" hidden>
+        <div class="tab-panel__head">
+          <p class="tab-panel__label">Situation</p>
+          <h3 class="tab-panel__title t-h5">Handling difficult conversations</h3>
+        </div>
+        <div class="tab-panel__media">
+          <div class="tab-panel__photo"><div class="tab-panel__photo-inner"><img src="assets/img/situation-2.jpg" alt="Young woman in a tense conversation"></div></div>
+          <ul class="tab-panel__chips"><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How do you handle conflict?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to say no without guilt?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to set healthy boundaries?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to express yourself respectfully?</li></ul>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="situation-3" aria-labelledby="situation-tab-3" hidden>
+        <div class="tab-panel__head">
+          <p class="tab-panel__label">Situation</p>
+          <h3 class="tab-panel__title t-h5">Taking care of yourself</h3>
+        </div>
+        <div class="tab-panel__media">
+          <div class="tab-panel__photo"><div class="tab-panel__photo-inner"><img src="assets/img/situation-3.jpg" alt="Hands chopping tomatoes on a cutting board"></div></div>
+          <ul class="tab-panel__chips"><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How do you manage daily responsibilities?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to prepare healthy meals?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to keep your space organized?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to build healthy routines?</li></ul>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="situation-4" aria-labelledby="situation-tab-4" hidden>
+        <div class="tab-panel__head">
+          <p class="tab-panel__label">Situation</p>
+          <h3 class="tab-panel__title t-h5">Speaking up for yourself</h3>
+        </div>
+        <div class="tab-panel__media">
+          <div class="tab-panel__photo"><div class="tab-panel__photo-inner"><img src="assets/img/situation-4.jpg" alt="Young woman speaking up"></div></div>
+          <ul class="tab-panel__chips"><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How do you express your needs?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to ask for clarification?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to communicate with professionals?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to stand up for yourself?</li></ul>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="situation-5" aria-labelledby="situation-tab-5" hidden>
+        <div class="tab-panel__head">
+          <p class="tab-panel__label">Situation</p>
+          <h3 class="tab-panel__title t-h5">Managing your first paycheck</h3>
+        </div>
+        <div class="tab-panel__media">
+          <div class="tab-panel__photo"><div class="tab-panel__photo-inner"><img src="assets/img/situation-5.jpg" alt="Hands holding a wallet with cash"></div></div>
+          <ul class="tab-panel__chips"><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How do you create a budget?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to manage monthly expenses?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How much should you save?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>What financial mistakes should you avoid?</li></ul>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="situation-6" aria-labelledby="situation-tab-6" hidden>
+        <div class="tab-panel__head">
+          <p class="tab-panel__label">Situation</p>
+          <h3 class="tab-panel__title t-h5">Renting your first apartment</h3>
+        </div>
+        <div class="tab-panel__media">
+          <div class="tab-panel__photo"><div class="tab-panel__photo-inner"><img src="assets/img/situation-6.jpg" alt="Bright small apartment with a desk and a sofa"></div></div>
+          <ul class="tab-panel__chips"><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>What to check before signing a lease?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>How to communicate with your landlord?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>What are your tenant rights?</li><li class="chip chip--white"><span class="marker" aria-hidden="true"></span>What extra rental costs should you expect?</li></ul>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STATEMENT (block) · with buttons -->
+  <section class="intro-statement" id="intro-statement-actions">
+    <div class="intro-statement__content">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Our approach</p>
+      <p class="intro-statement__text t-intro" data-split>We don't just tell you what not to do — we show you better paths forward, rooted in strength, awareness, and self-respect.</p>
+      <div class="intro-statement__actions actions actions--tight">
+        <a class="btn btn--primary" href="#join" data-modal-open="join">Join the program</a>
+        <a class="btn btn--secondary" href="#contact" data-modal-open="contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+  <div class="spacer" aria-hidden="true"></div>
+
+  <!-- TESTIMONIAL (block) -->
+  <section class="testimonial" id="testimonial" data-testimonial data-header-theme="dark">
+    <div class="testimonial__bg" aria-hidden="true">
+      <img class="testimonial__media" src="assets/img/testimonial-bg.jpg" alt="">
+      <!-- Background video (Vimeo, muted loop). The photo above is the poster: it is shown until the
+           video starts playing, then the video fades in. WordPress: block field "Video URL" (optional). -->
+      <iframe class="bg-video bg-video--16x9" data-vimeo data-src="https://player.vimeo.com/video/1248026894?autopause=0&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;background=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="Testimonial background video"></iframe>
+      <div class="testimonial__overlay"></div>
+    </div>
+    <div class="testimonial__content">
+      <p class="section-label section-label--inverse"><span class="marker" aria-hidden="true"></span>Real stories, real impact</p>
+      <div class="testimonial__quote-block">
+        <img class="testimonial__mark" src="assets/icons/quote-mark.svg" alt="" width="52" height="52">
+        <p class="testimonial__quote t-h3" data-quote-text>I finally broke the cycle. HAL believed in me before I believed in myself.</p>
+        <p class="testimonial__author t-ui-m" data-quote-author>Michael</p>
+      </div>
+      <div class="segmented segmented--dark" role="tablist" aria-label="Choose a story">
+        <button class="segmented__item is-active" type="button" role="tab" aria-selected="true" data-quote="I finally broke the cycle. HAL believed in me before I believed in myself.">Michael</button>
+        <button class="segmented__item" type="button" role="tab" aria-selected="false" data-quote="I stopped surviving and started living. HAL made that possible.">Ashley</button>
+        <button class="segmented__item" type="button" role="tab" aria-selected="false" data-quote="I joined HAL during one of the darkest times in my life. Here, I found healing, purpose, and a place where I truly belong.">Carrie</button>
+        <button class="segmented__item" type="button" role="tab" aria-selected="false" data-quote="HAL gave me hope when I had none. Now I believe in my future.">Jordan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS (block) · Video Card -->
+  <section class="cards">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>In their own words</p>
+      <h2 class="section-head__title t-h2" data-split>Voices from Our Community</h2>
+    </div>
+    <div class="cards__track" data-track>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-1.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">How to deal with difficult emotions</h3>
+            <p class="video-card__author t-body-s">Mary</p>
+          </div>
+        </div>
+      </article>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-2.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">Learning to forgive yourself</h3>
+            <p class="video-card__author t-body-s">Anna</p>
+          </div>
+        </div>
+      </article>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-3.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">Finding hope in challenging situations</h3>
+            <p class="video-card__author t-body-s">Margaret</p>
+          </div>
+        </div>
+      </article>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-4.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">How to build healthy relationships</h3>
+            <p class="video-card__author t-body-s">Amelia</p>
+          </div>
+        </div>
+      </article>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-5.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">Asking for help is a strength</h3>
+            <p class="video-card__author t-body-s">Jenny</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="cards__controls">
+      <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__fill" data-progress></span></div>
+      <div class="cards__arrows">
+        <button class="icon-btn icon-btn--beige" type="button" aria-label="Previous" data-prev><img class="caret caret--left" src="assets/icons/caret.svg" alt="" width="20" height="20"></button>
+        <button class="icon-btn icon-btn--beige" type="button" aria-label="Next" data-next><img class="caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS WITH IMAGE (block) -->
+  <section class="steps-image">
+    <div class="steps-image__media"><img src="assets/img/program-steps.jpg" alt="Two young people looking at a laptop"></div>
+    <div class="steps-image__content">
+      <div class="section-head section-head--side">
+        <p class="section-label"><span class="marker" aria-hidden="true"></span>Your next steps</p>
+        <h2 class="section-head__title t-h2" data-split>How to Get Started</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step__marker"><span class="step__number t-body-s">1</span><span class="step__line" aria-hidden="true"></span></div>
+          <div class="step__body"><h3 class="step__title t-h5">Get in Touch</h3><p class="step__text t-body-m">Fill out the program application form or ask us a question.</p></div>
+        </li>
+        <li class="step">
+          <div class="step__marker"><span class="step__number t-body-s">2</span><span class="step__line" aria-hidden="true"></span></div>
+          <div class="step__body"><h3 class="step__title t-h5">Learn about available sessions</h3><p class="step__text t-body-m">Find out about the sessions, topics, and schedule that suit you.</p></div>
+        </li>
+        <li class="step">
+          <div class="step__marker"><span class="step__number t-body-s">3</span><span class="step__line" aria-hidden="true"></span></div>
+          <div class="step__body"><h3 class="step__title t-h5">Make an Impact</h3><p class="step__text t-body-m">Join the program and start building practical life skills.</p></div>
+        </li>
+      </ol>
+      <div class="actions actions--tight">
+        <a class="btn btn--primary" href="#join" data-modal-open="join">Join the program</a>
+        <a class="btn btn--white" href="#contact" data-modal-open="contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY CAROUSEL (block) · with Section Head -->
+  <section class="gallery-carousel gallery-carousel--head" aria-label="Photo gallery">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Explore our space</p>
+      <h2 class="section-head__title t-h2" data-split>HAL Space</h2>
+    </div>
+    <div class="gallery" data-gallery>
+      <!-- Each slide: photo only. This gallery has no caption and no shade. -->
+      <figure class="gallery__slide"><img src="assets/img/program-gallery-1.jpg" alt="HAL facilitator leading a workshop"></figure>
+      <figure class="gallery__slide"><img src="assets/img/program-gallery-2.jpg" alt="HAL space with tables and a piano"></figure>
+      <figure class="gallery__slide"><img src="assets/img/program-gallery-3.jpg" alt="HAL facilitator presenting to participants"></figure>
+      <figure class="gallery__slide"><img src="assets/img/program-gallery-4.jpg" alt="Facilitators talking with participants"></figure>
+      <div class="gallery__controls">
+        <button class="icon-btn icon-btn--white gallery__arrow gallery__arrow--prev" type="button" aria-label="Previous photo"><img class="caret caret--left" src="assets/icons/caret.svg" alt="" width="20" height="20"></button>
+        <button class="icon-btn icon-btn--white gallery__arrow gallery__arrow--next" type="button" aria-label="Next photo"><img class="caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20"></button>
+        <p class="gallery__counter t-body-s" aria-live="polite"><span data-current>1</span> / <span data-total>4</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STATEMENT (block) -->
+  <section class="intro-statement">
+    <div class="intro-statement__content">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Your safety comes first</p>
+      <p class="intro-statement__text t-intro" data-split>Your privacy and safety matter to us. We provide a safe, respectful, and supportive environment where you can feel comfortable asking questions and seeking guidance.</p>
+    </div>
+  </section>
+  <div class="spacer" aria-hidden="true"></div>
+
+  <!-- FAQ (block) -->
+  <section class="faq" id="faq">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>FAQ</p>
+      <h2 class="section-head__title t-h2" data-split>Have questions?</h2>
+    </div>
+    <div class="faq__list">
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-1">
+          <span class="faq-item__question t-h6">Who can join the program?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-1" hidden><p class="faq-item__answer t-body-m">Anyone between the ages of 14 and 29 is welcome! No special background, experience, or qualifications are needed.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-2">
+          <span class="faq-item__question t-h6">Is the program really free?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-2" hidden><p class="faq-item__answer t-body-m">Yes! Participation is completely free. There are no registration fees, hidden costs, or obligations to commit to anything.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-3">
+          <span class="faq-item__question t-h6">Do I need to register in advance?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-3" hidden><p class="faq-item__answer t-body-m">We recommend contacting us before joining so we can provide information about upcoming sessions and available spots.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-4">
+          <span class="faq-item__question t-h6">Will I have to share personal information?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-4" hidden><p class="faq-item__answer t-body-m">No! You only need to provide the basic information required to participate. Sharing personal experiences or discussing private matters is completely optional.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-5">
+          <span class="faq-item__question t-h6">Is everything I share kept confidential?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-5" hidden><p class="faq-item__answer t-body-m">We respect your privacy and aim to create a safe, judgment-free environment. Any limits to confidentiality will be explained before you participate.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-6">
+          <span class="faq-item__question t-h6">What if I'm shy or don't feel comfortable speaking in a group?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-6" hidden><p class="faq-item__answer t-body-m">That's completely okay! You are welcome to listen, observe, ask questions, or participate at your own pace. There is no pressure to share anything personal.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-7">
+          <span class="faq-item__question t-h6">Do I need my parents' permission to join?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-7" hidden><p class="faq-item__answer t-body-m">No! You can join on your own. Parental permission isn't automatically required for young people to take part in our educational programs.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-8">
+          <span class="faq-item__question t-h6">Will you tell my parents or family that I'm participating?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-8" hidden><p class="faq-item__answer t-body-m">We respect your privacy and won't share information about your participation with family members without your consent, except where disclosure is legally required or necessary to protect someone's safety.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-9">
+          <span class="faq-item__question t-h6">Can I attend without telling my family or teachers?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-9" hidden><p class="faq-item__answer t-body-m">Yes, you can choose whether to tell others about your participation. We respect your privacy.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-10">
+          <span class="faq-item__question t-h6">Can I bring a friend with me?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-10" hidden><p class="faq-item__answer t-body-m">Of course! Having someone you know with you can make your first session feel more comfortable. Just let us know in advance.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-11">
+          <span class="faq-item__question t-h6">What if I miss a session?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-11" hidden><p class="faq-item__answer t-body-m">That's okay! Life happens. Contact us to find out about upcoming sessions and opportunities to join again.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-12">
+          <span class="faq-item__question t-h6">Do I need to bring anything?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-12" hidden><p class="faq-item__answer t-body-m">No special equipment or materials are required. Just bring yourself and your curiosity!</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-13">
+          <span class="faq-item__question t-h6">Can I get school credit or career experience at HAL?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-13" hidden><p class="faq-item__answer t-body-m">Yes! HAL partners with schools and community programs to offer credit-eligible workshops, career-building experiences, and life skills development that complements formal education.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER (block) -->
+  <section class="cta-banner">
+    <div class="cta-banner__box">
+      <img class="cta-banner__illustration cta-banner__illustration--left" src="assets/img/illus-heart-left.svg" alt="" width="260" height="260">
+      <div class="cta-banner__content">
+        <h2 class="cta-banner__title t-h3" data-split>Ready to Take the Next Step?</h2>
+        <div class="actions actions--tight">
+          <a class="btn btn--primary" href="#join" data-modal-open="join">Join the program</a>
+          <a class="btn btn--white" href="#contact" data-modal-open="contact">Contact us</a>
+        </div>
+      </div>
+      <img class="cta-banner__illustration cta-banner__illustration--right" src="assets/img/illus-heart-right.svg" alt="" width="260" height="260">
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER (global) -->
+<footer class="site-footer" id="footer" data-header-theme="dark">
+  <div class="site-footer__top">
+    <div class="site-footer__brand">
+      <div class="site-footer__message">
+        <a class="site-header__logo" href="./"><img src="assets/img/logo.svg" alt="Healthy Aligned Living" width="130" height="52"></a>
+        <p class="site-footer__slogan t-h4">Empowering Youth. Building Brighter Futures.</p>
+        <p class="t-body-s">Charity no: 755498565 RR 0001</p>
+      </div>
+      <a class="btn btn--primary" href="#donate">Donate</a>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div class="footer-col">
+        <p class="footer-col__title t-h6">Get support</p>
+        <ul class="footer-col__links t-body-s">
+          <li><a href="#">Find the Right Support</a></li>
+          <li><a href="#">Weekly group sessions</a></li>
+          <li><a href="#">Healing After Loss</a></li>
+          <li><a href="#">SMART Recovery groups for youth 18+</a></li>
+          <li><a href="#">Fitness &amp; Recreation for Healing</a></li>
+          <li><a href="#">Free haircuts</a></li>
+          <li><a href="#">Personal coaching &amp; peer mentorship</a></li>
+          <li><a href="#">Life Skills</a></li>
+          <li><a href="#">Justice System Referrals</a></li>
+          <li><a href="#">Guidance &amp; Referrals</a></li>
+          <li><a href="#">Community Events</a></li>
+          <li><a class="footer-col__accent" href="#">Urgent help<img src="assets/icons/flash.svg" alt="" width="12" height="16"></a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col--stack">
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Learn &amp; Grow</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">H.A.L blog</a></li>
+            <li><a href="#">Youth Stories</a></li>
+            <li><a href="#">Podcast — Aligned Voices</a></li>
+          </ul>
+        </div>
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Get to know us</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Our Space</a></li>
+            <li><a href="#">Our Partners</a></li>
+            <li><a href="#">Impact &amp; Annual Reports</a></li>
+            <li><a href="#">Community Events</a></li>
+            <li><a href="#">For Parents &amp; Professionals</a></li>
+            <li><a href="#contact" data-modal-open="contact">Contact H.A.L</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-col footer-col--stack">
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Get involved</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">Volunteer</a></li>
+            <li><a href="#">Become a Mentor</a></li>
+            <li><a href="#">Become a Partner</a></li>
+          </ul>
+        </div>
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Shop</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">Merchandise</a></li>
+            <li><a href="#">My account</a></li>
+            <li><a href="#">Orders &amp; Delivery</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="site-footer__contact">
+      <div class="footer-col__block">
+        <p class="footer-col__title t-h6">Contact</p>
+        <ul class="contact-list t-body-s">
+          <li class="contact-list__item contact-list__item--top"><span class="contact-list__icon"><img class="contact-list__pin" src="assets/icons/pin.svg" alt="" width="15" height="18"></span>3Y, 100th Ave Edmonton NW, Alberta, T5K 1J6 (Inside Edmonton Seniors Centre)</li>
+          <li class="contact-list__item"><span class="contact-list__icon"><img class="contact-list__phone" src="assets/icons/phone.svg" alt="" width="15" height="15"></span><a href="tel:15879149199">1-587-914-9199</a></li>
+          <li class="contact-list__item"><span class="contact-list__icon"><img class="contact-list__mail" src="assets/icons/mail.svg" alt="" width="17" height="15"></span><a class="contact-list__strong" href="mailto:info@healthyalignedliving.com">info@healthyalignedliving.com</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__social">
+        <p class="footer-col__title t-h6">Social Media</p>
+        <ul class="social-list">
+          <li><a class="social-link" href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="Facebook"><img src="assets/icons/facebook.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="TikTok"><img src="assets/icons/tiktok.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="Spotify"><img src="assets/icons/spotify.svg" alt="" width="20" height="20"></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="site-footer__divider"></div>
+    <div class="site-footer__row t-body-s">
+      <p class="site-footer__copy">© 2026 healthyalignedliving.com, All Rights Reserved</p>
+      <ul class="site-footer__legal">
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- =====================================================================
+     CONTACT MODAL (pop-up) — opened by [data-modal-open="contact"].
+     Items with data-modal-item appear one by one after the sheet rises (--i = order).
+     ===================================================================== -->
+<div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+  <div class="modal__overlay" aria-hidden="true"></div>
+  <div class="modal__sheet" data-lenis-prevent>
+    <button class="icon-btn modal__close" type="button" aria-label="Close" data-modal-close><img src="assets/icons/close.svg" alt="" width="20" height="20"></button>
+    <div class="modal__body">
+      <div class="modal__content">
+        <h2 class="modal__title t-h2" id="contact-modal-title" data-modal-item style="--i:0">Contact us</h2>
+        <form class="contact-form" action="#" novalidate>
+          <label class="form-field" data-modal-item style="--i:1">
+            <span class="form-field__label t-body-s">Your name *</span>
+            <input class="form-field__input" type="text" name="name" placeholder="Jane Smith" autocomplete="name" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:2">
+            <span class="form-field__label t-body-s">Your email *</span>
+            <input class="form-field__input" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:3">
+            <span class="form-field__label t-body-s">Your message *</span>
+            <textarea class="form-field__input" name="message" placeholder="Write your message here" required></textarea>
+          </label>
+          <label class="checkbox" data-modal-item style="--i:4">
+            <input class="checkbox__input" type="checkbox" name="terms" required>
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span>I accept the terms and conditions</span>
+          </label>
+          <button class="btn btn--primary" type="submit" data-modal-item style="--i:5">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     JOIN THE PROGRAM MODAL (pop-up) — opened by [data-modal-open="join"].
+     Same modal and motion as Contact. Age group uses the custom Select (Dropdown).
+     ===================================================================== -->
+<div class="modal" id="join-modal" role="dialog" aria-modal="true" aria-labelledby="join-modal-title" hidden>
+  <div class="modal__overlay" aria-hidden="true"></div>
+  <div class="modal__sheet" data-lenis-prevent>
+    <button class="icon-btn modal__close" type="button" aria-label="Close" data-modal-close><img src="assets/icons/close.svg" alt="" width="20" height="20"></button>
+    <div class="modal__body">
+      <div class="modal__content">
+        <div class="modal__top">
+          <h2 class="modal__title t-h2" id="join-modal-title" data-modal-item style="--i:0">Join the program</h2>
+          <p class="modal__lead t-body-m" data-modal-item style="--i:1">Everything you share is kept private. We'll only use it to get in touch with you.</p>
+        </div>
+        <form class="contact-form" action="#" novalidate>
+          <label class="form-field" data-modal-item style="--i:2">
+            <span class="form-field__label t-body-s">Your name *</span>
+            <input class="form-field__input" type="text" name="name" placeholder="Jane Smith" autocomplete="name" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:3">
+            <span class="form-field__label t-body-s">Your email *</span>
+            <input class="form-field__input" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:4">
+            <span class="form-field__label t-body-s">Your phone number</span>
+            <input class="form-field__input" type="tel" name="phone" placeholder="(000) 000-0000" autocomplete="tel" inputmode="tel">
+          </label>
+          <div class="form-field" data-modal-item style="--i:5">
+            <span class="form-field__label t-body-s" id="join-age-label">Your age group *</span>
+            <!-- Select (Dropdown): button + listbox. The chosen value goes to the hidden input. -->
+            <div class="select" data-select data-required>
+              <input type="hidden" name="age_group" value="">
+              <button class="form-field__input select__button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="join-age-label join-age-value">
+                <span class="select__value is-placeholder" id="join-age-value" data-placeholder="Select your age group">Select your age group</span>
+                <img class="select__arrow" src="assets/icons/select-arrow.svg" alt="" width="20" height="20">
+              </button>
+              <ul class="select__menu" role="listbox" tabindex="-1" aria-labelledby="join-age-label">
+                <li class="select__option" role="option" id="join-age-1" data-value="14-17" aria-selected="false"><span>14–17 years old</span></li>
+                <li class="select__option" role="option" id="join-age-2" data-value="18-24" aria-selected="false"><span>18–24 years old</span></li>
+                <li class="select__option" role="option" id="join-age-3" data-value="25-29" aria-selected="false"><span>25–29 years old</span></li>
+              </ul>
+            </div>
+          </div>
+          <label class="form-field" data-modal-item style="--i:6">
+            <span class="form-field__label t-body-s">Anything we should know?</span>
+            <textarea class="form-field__input" name="message" placeholder="Write your message here"></textarea>
+          </label>
+          <label class="checkbox" data-modal-item style="--i:7">
+            <input class="checkbox__input" type="checkbox" name="terms" required>
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span>I accept the terms and conditions</span>
+          </label>
+          <button class="btn btn--primary" type="submit" data-modal-item style="--i:8">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/hal.js"></script>
+</body>
+</html>

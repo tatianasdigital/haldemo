@@ -1,0 +1,1776 @@
+/* =====================================================================
+   HAL — Healthy Aligned Living
+   Desktop layout. Design: Figma "HAL", frame 1440 px.
+
+   SIZING
+   All sizes are in rem. 1rem = 10px at a 1440px wide window, so every
+   Figma value in px is written as px / 10 (e.g. 56px → 5.6rem).
+   The root font size follows the window width (100vw / 144) with limits:
+   – lower limit 8.88px: below 1280px nothing gets smaller (text stays readable,
+     the page scrolls horizontally instead);
+   – above 1440px the layout grows slowly: 1px of root size per 480px of window
+     (1536 → 10.2px, 1728 → 10.6px, 1920 → 11px = 110%), and stops at 11px.
+     The rest of a wide screen goes to the side space; backgrounds stretch.
+   1px lines (borders, dividers) stay in px.
+
+   GRID: 12 columns, side margin 9rem (90px), gutter 2.4rem (24px),
+   container 126rem (1260px). One column = 8.3rem.
+   ===================================================================== */
+
+/* ---------- Tokens (Figma variables) ---------- */
+:root {
+  /* colors */
+  --green-500: #3cca75;            /* green/500, text/accent, button/primary/bg */
+  --button-primary-hover: #67e599; /* button/primary/hover */
+  --neutral-0: #ffffff;            /* bg/page, bg/surface, text/inverse */
+  --neutral-400: #3b3b3b;          /* text/secondary */
+  --neutral-900: #1c1c1c;          /* text/primary, bg/inverse */
+  --mint-50: #f5f4ef;              /* bg/accent */
+  --stroke-line: #e2e0d7;          /* stroke/line color */
+  --illustration-bg: #d3efde;      /* Illustration Card background (not a variable in Figma yet) */
+  --field-border: #c2c2c2;         /* donation form fields (not a variable in Figma yet) */
+  --placeholder: #808080;
+  --neutral-100: #eceae4;          /* neutral/100: nav background on light header, button/secondary/bg */
+  --text-tertiary: #6b6b6b;        /* text/tertiary: breadcrumbs, gallery caption description */
+  --text-caption: var(--text-tertiary);
+
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-400);
+  --text-inverse: var(--neutral-0);
+  --text-accent: var(--green-500);
+  --text-hint: rgba(255, 255, 255, .5);
+  --bg-page: var(--neutral-0);
+  --bg-surface: var(--neutral-0);
+  --bg-accent: var(--mint-50);
+  --bg-inverse: var(--neutral-900);
+  --bg-line: rgba(255, 255, 255, .3);
+  --overlay-media: rgba(28, 28, 28, .4);
+
+  /* radius */
+  --radius-card-m: 2.4rem;         /* card/radius/M */
+  --radius-card-s: 1.6rem;         /* card/radius/S */
+  --radius-image: 2.4rem;          /* image/radius */
+  --radius-full: 100px;            /* button/radius/full */
+
+  /* spacing */
+  --space-section: 10rem;          /* space/section */
+  --space-title-content: 4.8rem;   /* space/title-content */
+  --space-label-title: 1.6rem;     /* space/label-title */
+  --grid-margin: 9rem;
+  --grid-gutter: 2.4rem;
+  --container: 126rem;
+  /* side space of the page: 9rem, or more when the window is wider than the layout (above 1440px),
+     so tracks and boxes always start at the container edge. % = width of the section */
+  --page-pad: max(var(--grid-margin), calc((100% - var(--container)) / 2));
+
+  /* controls */
+  --control-m: 5.2rem;             /* button/height/m, icon-button/size, nav/height */
+  --button-padding-x: 2.4rem;
+  --shadow-gallery: .2rem 0 1.52rem .4rem rgba(0, 0, 0, .1);   /* Gallery Buttons Shadow */
+
+  /* fonts */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html { font-size: clamp(8.88px, calc(100vw / 144), 10px); }
+/* above 1440 the page grows gently: 1440 → 10px, 1920 → 11px (110%), not more */
+@media (min-width: 1440px) {
+  html { font-size: min(11px, calc(10px + (100vw - 1440px) / 480)); }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 144rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input { font: inherit; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Text styles (Figma text styles) ---------- */
+.t-h1, .t-h2, .t-h3, .t-h4, .t-h5, .t-h6, .t-intro {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  line-height: 1;
+}
+.t-h1 { font-size: 6.4rem; }      /* Heading/H1 */
+.t-h2 { font-size: 5.6rem; }      /* Heading/H2 */
+.t-h3 { font-size: 4rem; }        /* Heading/H3 */
+.t-intro { font-size: 4rem; }     /* Intro text */
+.t-h4 { font-size: 3.2rem; }      /* Heading/H4 */
+.t-h5 { font-size: 2.8rem; }      /* Heading/H5 */
+.t-h6 { font-size: 2rem; }        /* Heading/H6 */
+.t-body-m { font-size: 1.6rem; font-weight: 500; line-height: 1.2; }   /* Body/M */
+.t-body-s { font-size: 1.4rem; font-weight: 500; line-height: 1.1; }   /* Body/S */
+.t-ui-m   { font-size: 1.4rem; font-weight: 600; line-height: 1; }     /* UI/M, Button/M */
+.t-ui-s   { font-size: 1.3rem; font-weight: 600; line-height: 1; }     /* UI/S */
+
+/* ---------- Marker (green square 8 in a 12 box) ---------- */
+.marker {
+  flex: none;
+  width: 1.2rem; height: 1.2rem; padding: .2rem;
+  display: inline-flex;
+}
+.marker::before {
+  content: ""; width: .8rem; height: .8rem;
+  border-radius: .2rem; background: var(--green-500);
+}
+
+/* ---------- Section Label ---------- */
+.section-label {
+  display: inline-flex; align-items: center; justify-content: center; gap: .8rem;
+  font-size: 1.2rem; font-weight: 600; line-height: 1.1;      /* Label */
+  text-transform: uppercase; white-space: nowrap;
+  color: var(--text-secondary);
+}
+.section-label--inverse { color: var(--text-hint); }
+
+/* ---------- Section Head (Align = Center) ---------- */
+.section-head {
+  width: 83.2rem; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-label-title);
+  text-align: center;
+}
+.section-head--narrow { width: 74rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  height: var(--control-m);
+  padding: 0 var(--button-padding-x);
+  display: inline-flex; align-items: center; justify-content: center; gap: .8rem;
+  border-radius: var(--radius-full);
+  font-size: 1.4rem; font-weight: 600; line-height: 1; white-space: nowrap;   /* Button/M */
+}
+.btn--primary { background: var(--green-500); color: var(--text-primary); transition: background-color .3s ease-in-out; }
+/* Primary hover (reference: a101.ru buttons): the fill smoothly changes colour, .3s ease-in-out.
+   Only on devices with a real hover (mouse), so a tap on a phone does not leave it stuck. */
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--button-primary-hover); }
+}
+/* Outline button (on photos / dark backgrounds). States from the design system (Outline button):
+   Default  — line white 20% (button/outline/border)
+   Hover    — line white 100% (button/outline/hover); mouse devices only
+   Pressed  — line neutral/700 #3B3B3B, text 70%
+   Disabled — whole button 40%, line white */
+.btn--outline {
+  border: 1px solid rgba(255, 255, 255, .2); color: var(--text-inverse);
+  transition: border-color .3s ease-in-out, color .3s ease-in-out;
+}
+@media (hover: hover) { .btn--outline:hover { border-color: var(--neutral-0); } }
+.btn--outline:active { border-color: #3b3b3b; color: rgba(255, 255, 255, .7); transition-duration: .1s; }
+.btn--outline:is(:disabled, [aria-disabled="true"]) { border-color: var(--neutral-0); opacity: .4; pointer-events: none; }
+.btn--outline:focus-visible { outline: 2px solid var(--neutral-0); outline-offset: 2px; }
+.btn--secondary { background: var(--neutral-100); color: var(--text-primary); transition: background-color .3s ease-in-out; }   /* Secondary on white backgrounds */
+.btn--white { background: var(--neutral-0); color: var(--text-primary); transition: background-color .3s ease-in-out; }         /* Secondary on accent backgrounds */
+/* Secondary hover, same timing as the primary hover (.3s ease-in-out), mouse devices only.
+   Beige button (on white): turns bg/accent #F5F4EF (Figma 257-5653).
+   White button (used on beige bg/accent sections and on photos): turns neutral/100 #ECEAE4,
+   so it stays visible on the beige background (Figma 257-5646 shows #F5F4EF on a #ECEAE4 backdrop). */
+@media (hover: hover) {
+  .btn--secondary:hover { background: var(--bg-accent); }
+  .btn--white:hover { background: var(--neutral-100); }
+}
+.btn--block { width: 100%; }
+
+.icon-btn {
+  width: var(--control-m); height: var(--control-m);
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-full);
+  flex: none;
+}
+.icon-btn img { width: 2rem; height: 2rem; }
+.icon-btn--outline { border: 1px solid var(--bg-line); }
+.icon-btn--line { border: 1px solid var(--stroke-line); }                          /* outline button on light backgrounds */
+.icon-btn--white { background: var(--neutral-0); box-shadow: var(--shadow-gallery); }   /* the one style for prev / next arrows (galleries and carousels) */
+.icon-btn:disabled { cursor: default; }
+/* Beige icon button (Figma: Icon Button / Type=Beige, control/neutral/bg #ECEAE4) — arrows of the Card Carousel.
+   Hover: one step darker (stroke-line #E2E0D7), mouse devices only. Disabled (first / last card): 40%. */
+.icon-btn--beige { background: var(--neutral-100); transition: background-color .3s ease-in-out, opacity .3s ease-in-out; }
+@media (hover: hover) { .icon-btn--beige:not(:disabled):hover { background: var(--stroke-line); } }
+.icon-btn--beige:disabled { opacity: .4; }
+
+/* Caret (Icon/Caret down) rotated for left / right arrows */
+.caret--left  { transform: rotate(90deg); }
+.caret--right { transform: rotate(90deg) scaleY(-1); }
+
+/* Action Button — white circle with arrow-up-right */
+/* Action Button — round button with an arrow. When the card is hovered (or the button
+   gets keyboard focus) it opens to the left into a pill "Explore more →":
+   the label width goes 0 → auto (grid 0fr → 1fr), the arrow turns 45deg (↗ → →).
+   Closed: 52 × 52 (16 + 20 + 16). Open: 20 + label + 8 + 20 + 16 (158 for "Explore more"). */
+.action-btn {
+  height: var(--control-m);
+  display: flex; align-items: center;
+  padding: 0 1.6rem;
+  border-radius: var(--radius-full); background: var(--neutral-0);
+  color: var(--text-primary); text-decoration: none;
+  flex: none;
+  transition: padding-left .5s cubic-bezier(.65, 0, .35, 1);
+}
+.action-btn__label {
+  display: grid; grid-template-columns: 0fr;
+  margin-right: 0;
+  transition: grid-template-columns .5s cubic-bezier(.65, 0, .35, 1), margin-right .5s cubic-bezier(.65, 0, .35, 1);
+}
+.action-btn__label > span {
+  overflow: hidden; white-space: nowrap;
+  padding: .3rem 0; margin: -.3rem 0;          /* room for descenders (g, p, y) inside the clipped box; height unchanged */
+  opacity: 0; transition: opacity .2s ease;
+}
+.action-btn__icon { width: 2rem; height: 2rem; flex: none; transition: transform .5s cubic-bezier(.65, 0, .35, 1); }
+
+.illus-card:hover .action-btn, .media-card:hover .action-btn, .program-card:hover .action-btn, .program-card:focus-within .action-btn, .action-btn:focus-visible { padding-left: 2rem; }
+.illus-card:hover .action-btn__label, .media-card:hover .action-btn__label, .program-card:hover .action-btn__label, .program-card:focus-within .action-btn__label, .action-btn:focus-visible .action-btn__label {
+  grid-template-columns: 1fr; margin-right: .8rem;
+}
+.illus-card:hover .action-btn__label > span, .media-card:hover .action-btn__label > span, .program-card:hover .action-btn__label > span, .program-card:focus-within .action-btn__label > span, .action-btn:focus-visible .action-btn__label > span {
+  opacity: 1; transition: opacity .3s ease .15s;
+}
+.illus-card:hover .action-btn__icon, .media-card:hover .action-btn__icon, .program-card:hover .action-btn__icon, .program-card:focus-within .action-btn__icon, .action-btn:focus-visible .action-btn__icon { transform: rotate(45deg); }
+
+.actions { display: flex; align-items: center; gap: 1.2rem; }
+.actions--tight { gap: .8rem; justify-content: center; }        /* Actions on inner pages: 8 between buttons */
+
+/* ---------- Spacer — extra empty space between blocks (Figma "Spacer", 100) ---------- */
+.spacer { height: var(--space-section); }
+.spacer--s { height: 7rem; }   /* Spacer S (70) */
+
+/* ---------- Highlight Chip (static) — marker + short text in a pill ---------- */
+.chip {
+  height: 4rem; padding: 0 1.6rem;
+  display: inline-flex; align-items: center; gap: .8rem;
+  border-radius: var(--radius-full); background: var(--bg-accent);
+  font-size: 1.4rem; font-weight: 600; line-height: 1; white-space: nowrap;   /* UI/M */
+  color: var(--text-primary);
+}
+.chip--white { background: var(--bg-page); border: 1px solid var(--stroke-line); }
+
+/* ---------- Section Head · Align = Left (next to an image) ---------- */
+.section-head--side { width: 100%; margin: 0; align-items: flex-start; text-align: left; }
+.section-head__text { width: 56.5rem; color: var(--text-secondary); }   /* optional text under the title */
+
+/* =====================================================================
+   HEADER (global) · Theme = Transparent (over Home Hero)
+   ===================================================================== */
+.site-header {
+  position: fixed; z-index: 60; top: 2rem; left: 3rem; right: 3rem;   /* stays on screen while scrolling (above page content, below modals) */
+  display: flex; align-items: center;
+  transition: transform .45s cubic-bezier(.33, 1, .68, 1);
+}
+/* Hide on scroll down, show on scroll up (hal.js §20). Moves fully out: its height + the 20 above it. */
+.site-header.is-hidden { transform: translateY(calc(-100% - 2.4rem)); }
+
+/* Theme follows what is behind the header (hal.js §20): over sections marked data-header-theme="dark"
+   (Home Hero, Features on Image, Testimonial, Footer) the logo and the search icon are white;
+   elsewhere they are dark. The two versions cross-fade. */
+.site-header .theme-light, .site-header .theme-dark { transition: opacity .3s ease-in-out; }
+.site-header .theme-dark { position: absolute; }
+.site-header__logo { position: relative; }
+.site-header__search { position: relative; border: 1px solid var(--stroke-line); transition: border-color .3s ease-in-out; }
+.site-header__search img { position: absolute; top: 50%; left: 50%; translate: -50% -50%; }
+.site-header .theme-dark { opacity: 0; }
+.site-header.on-dark .theme-dark { opacity: 1; }
+.site-header.on-dark .theme-light { opacity: 0; }
+.site-header.on-dark .site-header__search { border-color: var(--bg-line); }
+.site-header__logo .theme-dark { top: 0; left: .1rem; }
+/* Navigation pill: white; over light sections it also gets the thin line so it doesn't melt into the page */
+.site-header:not(.on-dark) .site-header__nav { box-shadow: inset 0 0 0 1px var(--stroke-line); }
+.site-header__start, .site-header__end { flex: 1 0 0; display: flex; align-items: center; }
+.site-header__end { justify-content: flex-end; gap: 1.2rem; }
+.site-header__logo { display: block; width: 13.3rem; height: 5.2rem; padding-left: .1rem; }
+.site-header__logo img { width: 13rem; height: 5.2rem; }
+.site-header__nav {
+  height: var(--control-m);
+  padding: 0 2.8rem;
+  display: flex; align-items: center; gap: 2.4rem;
+  background: var(--bg-surface);
+  border-radius: var(--radius-full);
+}
+.nav-link {
+  display: flex; align-items: center; gap: .4rem;
+  font-size: 1.4rem; font-weight: 600; line-height: 1; white-space: nowrap;   /* UI/M */
+  color: var(--text-primary);
+}
+.nav-link__caret { width: 2rem; height: 2rem; transform: rotate(90deg); flex: none; }
+
+/* ---------- Nav dropdown (mega menu) ----------
+   Top-level items are buttons, not links: they only open the dropdown.
+   The dropdown is positioned against the whole navigation pill (same left edge and width),
+   20px below it. Open state is driven by hal.js (section 14): .nav-item.is-open + .site-header.is-menu-open.
+   Motion (reference: a101.ru):
+   · the panel unrolls from its top edge down — clip-path, .3s ease-in-out;
+   · links and the promo card rise 2rem and fade in — .4s, soft ease-out, small stagger;
+   · the page overlay fades in a little later and fades out after the panel has closed;
+   · switching to another item keeps the panel open (no unroll), only the content re-enters. */
+:root { --menu-ease: cubic-bezier(.33, 1, .68, 1); }
+.site-header__nav { position: relative; z-index: 2; transition: background-color .3s ease-in-out, box-shadow .3s ease-in-out; }   /* above the overlay */
+.nav-item { display: flex; }                                 /* static: the dropdown aligns to the nav */
+button.nav-link { padding: 0; border: 0; background: none; font-family: inherit; cursor: default; transition: color .3s ease-in-out; }
+.nav-link__caret { transition: transform .3s ease-in-out; }
+.nav-item.is-open .nav-link { color: var(--text-tertiary); }                 /* Nav Link / State = Open */
+.nav-item.is-open .nav-link__caret { transform: rotate(-90deg); }            /* caret points up */
+.site-header.is-menu-open .site-header__nav {                                 /* white pill with a line while open */
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--stroke-line);
+}
+
+.nav-dropdown {
+  position: absolute; top: calc(100% + 2rem); left: 0; right: 0;
+  display: flex; align-items: flex-start; gap: 2.9rem;
+  padding: 1.2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--stroke-line); border-radius: var(--radius-card-m);
+  /* closed: clipped to a zero-height strip at the top */
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0 round var(--radius-card-m));
+  transition: clip-path .3s ease-in-out, visibility 0s linear .3s;
+}
+.nav-item.is-open .nav-dropdown {
+  visibility: visible;
+  clip-path: inset(0 0 0 0 round var(--radius-card-m));
+  transition: clip-path .3s ease-in-out;
+}
+.nav-dropdown.is-instant { transition: none !important; }   /* switching between items: no unroll / roll-up */
+
+/* Content: rises and fades in after the panel starts to open; quickly fades out on close */
+.nav-dropdown__links > li, .promo-card {
+  opacity: 0; transform: translateY(2rem);
+  transition: opacity .15s ease, transform 0s linear .15s;
+}
+.promo-card { transform: none; }                             /* the card only fades, like the image on a101 */
+.nav-item.is-open .nav-dropdown__links > li,
+.nav-item.is-open .promo-card {
+  opacity: 1; transform: none;
+  transition: opacity .4s var(--menu-ease) var(--d, .1s), transform .4s var(--menu-ease) var(--d, .1s);
+}
+.nav-dropdown__links > li:nth-child(2) { --d: .13s; }
+.nav-dropdown__links > li:nth-child(3) { --d: .16s; }
+.nav-dropdown__links > li:nth-child(4) { --d: .19s; }
+.nav-dropdown__links > li:nth-child(5) { --d: .22s; }
+.nav-dropdown__links > li:nth-child(n+6) { --d: .25s; }
+.nav-dropdown .promo-card { --d: .15s; }
+
+.nav-dropdown__links {
+  flex: 1 0 0; min-width: 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem;
+  padding: 2rem 1.6rem;
+}
+.nav-dropdown__link {
+  display: block;
+  font-size: 1.4rem; font-weight: 600; line-height: 1;      /* UI/M */
+  color: var(--text-primary);
+}
+/* "Urgent help": the same link with the green flash icon after it (as in the footer) */
+.nav-dropdown__link--urgent { display: inline-flex; align-items: center; gap: .4rem; }
+.nav-dropdown__link--urgent img { width: 1.2rem; height: 1.6rem; margin: -.1rem .4rem -.1rem .2rem; }
+
+/* Promo Card: image with a 35% dark tint, white H6 title centred, small white button at the bottom.
+   WordPress: per top-level item — image, title, button label + link. */
+.promo-card {
+  position: relative; flex: none;
+  width: 26.2rem; height: 33rem; padding: 1.2rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: var(--radius-card-s); overflow: hidden;
+  color: var(--text-inverse); text-align: center;
+}
+.promo-card__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.promo-card::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.35); z-index: 1; }   /* Figma: Overlay, black 35% */
+.promo-card__title { position: relative; z-index: 2; width: 17.6rem; }
+.promo-card__btn { position: absolute; z-index: 2; left: 50%; bottom: 1.6rem; transform: translateX(-50%); }
+
+/* Page overlay behind the open dropdown (Figma: Overlay, black 30% + 2px blur).
+   Lives inside the header, so the logo / search / Donate are dimmed too; only the nav stays on top. */
+.nav-overlay {
+  position: fixed; inset: 0; z-index: 1;
+  background: rgba(0,0,0,.3);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  visibility: hidden; opacity: 0; pointer-events: none;
+  transition: opacity .3s ease-in-out .15s, visibility 0s linear .45s;   /* fades out after the panel has rolled up */
+}
+.site-header { transition: transform .45s cubic-bezier(.33, 1, .68, 1), z-index 0s linear .45s; }   /* z-index: stays on top until the overlay has faded out */
+.site-header.is-menu-open { z-index: 100; transition: transform .45s cubic-bezier(.33, 1, .68, 1); }
+.site-header.is-menu-open .nav-overlay { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .3s ease-in-out .1s; }
+
+/* HEADER · Theme = Light (inner pages): in the page flow, white navigation with a line, dark logo */
+/* Inner pages: the header is fixed too, so the page starts below it (20 + 52 + 20) */
+.site-header--light ~ main { padding-top: 9.2rem; }
+
+/* =====================================================================
+   HOME HERO — always the size of the browser window (width and height).
+   Content is centred vertically; Hero Bottom is pinned to the bottom.
+   ===================================================================== */
+.home-hero {
+  position: relative;
+  height: 100vh; height: 100svh;
+  min-height: 64rem;                /* header + content + bottom never overlap */
+  overflow: hidden;
+  color: var(--text-inverse);
+}
+.home-hero__bg { position: absolute; inset: 0; }
+/* Poster = a frame of the hero video. Same box and crop as the video iframe (.bg-video--4x3),
+   so there is no jump when the video fades in over it. */
+.home-hero__media {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: max(100cqw, 133.34cqh); height: max(100cqh, 75cqw);
+  object-fit: cover; object-position: 50% 50%;
+}
+.home-hero__overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, .3); }   /* Overlay: black 30% */
+
+/* Background video (Vimeo iframe) over a poster image — Home Hero (4:3) and Testimonial (16:9).
+   The iframe always covers its box like object-fit: cover (container units of the parent);
+   it is invisible until it really plays (.is-playing, hal.js section 16), then fades in. */
+.home-hero__bg, .testimonial__bg { container-type: size; overflow: hidden; }
+.bg-video {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  border: 0; pointer-events: none;
+  opacity: 0; transition: opacity .8s ease;
+}
+.bg-video--4x3  { width: max(100cqw, 133.34cqh); height: max(100cqh, 75cqw); }
+.bg-video--16x9 { width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); }
+.bg-video.is-playing { opacity: 1; }
+.home-hero__shadow {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 51.2rem;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .6));
+}
+.home-hero__content {
+  position: absolute; left: 3rem; top: calc(50% + .4rem); transform: translateY(-50%);
+  width: 76.3rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3.2rem;
+}
+.home-hero__accent { color: var(--text-accent); }
+.home-hero__bottom {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 2rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, .2);   /* Divider: white 20% */
+}
+.home-hero__highlights { display: flex; align-items: center; gap: 1.2rem; height: 2.4rem; white-space: nowrap; }
+.home-hero__scroll {
+  display: flex; align-items: center; gap: .4rem;
+  color: var(--text-hint); white-space: nowrap;
+}
+.home-hero__scroll-icon {
+  width: 2rem; height: 2rem;
+  display: flex; align-items: center; justify-content: center;
+}   /* the arrow SVG is already white at 50% — the same colour as the text (text/hint) */
+.home-hero__scroll-icon img { width: 1.00175rem; height: 1.00175rem; transform: rotate(135deg); }
+/* Arrow bobs down and back without stopping (reference: fruitful.com "Keep scrolling"):
+   6px down in .8s, back in .8s, easeInOutSine, endless. */
+.home-hero__scroll-icon img { animation: scroll-hint .8s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+@keyframes scroll-hint {
+  from { transform: translateY(0) rotate(135deg); }
+  to   { transform: translateY(.6rem) rotate(135deg); }
+}
+
+/* =====================================================================
+   INTRO STATEMENT
+   10rem above and below the text. Extra space before/after = separate Spacer block.
+   ===================================================================== */
+.intro-statement__actions { padding-top: 2rem; }      /* optional buttons under the text: 16 + 20 */
+.intro-statement__content {
+  width: 83.2rem; margin: 0 auto;
+  padding: var(--space-section) 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-label-title);
+  text-align: center;
+}
+
+/* =====================================================================
+   IMAGE COLLAGE — stage 1440 × 912, everything positioned from the centre.
+   Positions are fixed by the design; editors only change images and labels.
+   ===================================================================== */
+.image-collage { position: relative; height: 88.2rem; overflow: hidden; }
+.image-collage__stage { position: absolute; top: 0; left: 50%; width: 144rem; height: 100%; margin-left: -72rem; }
+.image-collage__circle {
+  position: absolute; left: 33.8rem; top: 8.2rem; width: 76.4rem; height: 76.4rem;
+  border-radius: 50%; background: var(--bg-accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.image-collage__title { width: 54.3rem; text-align: center; }
+
+.collage-item { position: absolute; }
+.collage-item__image { position: relative; overflow: hidden; border-radius: var(--radius-image); }
+.collage-item__image img { position: absolute; }
+.collage-item--support    { left: 17rem;  top: 6.9rem; }
+.collage-item--support    .collage-item__image { width: 36.4rem; height: 25rem; }
+.collage-item--resilience { left: 93.6rem; top: 0; }
+.collage-item--resilience .collage-item__image { width: 25rem; height: 36.4rem; }
+.collage-item--skills     { left: 90.7rem; top: 58.9rem; }
+.collage-item--skills     .collage-item__image { width: 36.4rem; height: 25rem; }
+.collage-item--future     { left: 25.3rem; top: 56.5rem; }
+.collage-item--future     .collage-item__image { width: 25rem; height: 25rem; }
+/* Photo crops exactly as in Figma. In WordPress use object-fit: cover
+   (with the focal point chosen by the editor) instead of these offsets. */
+.collage-item--support    .collage-item__image img { left: -1.8rem;  top: -19.5rem;  width: 41.1rem;    height: 61.6rem; }
+.collage-item--resilience .collage-item__image img { left: -8.056rem; top: -7.228rem; width: 43.2766rem; height: 64.9058rem; transform: rotate(-.59deg); }
+.collage-item--skills     .collage-item__image img { left: -15.1rem; top: -2.8rem;   width: 58.9rem;    height: 39.3rem; }
+.collage-item--future     .collage-item__image img { left: -10.9rem; top: -8.42rem;  width: 37.5rem;    height: 56.24rem; }
+
+/* Highlight Chip */
+.highlight-chip {
+  position: absolute;
+  height: 4rem; padding: 0 1.6rem;
+  display: inline-flex; align-items: center;
+  white-space: nowrap;
+}
+.highlight-chip__bg {
+  position: absolute; inset: 0;
+  background: var(--bg-page); border: 1px solid var(--stroke-line);
+  border-radius: var(--radius-full);
+}
+.highlight-chip__label {
+  position: relative;
+  display: inline-flex; align-items: center; gap: .8rem;
+  font-size: 1.4rem; font-weight: 600; line-height: 1;      /* UI/M */
+}
+.collage-item--support    .highlight-chip { left: 29.3rem; top: 17.3rem; }
+.collage-item--resilience .highlight-chip { left: -9rem;   top: 24.6rem; }
+.collage-item--skills     .highlight-chip { left: -9rem;   top: 4.9rem; }
+.collage-item--future     .highlight-chip { left: 16.5rem; top: 5.5rem; }
+
+/* Appear animation (from the previous version): circle and title first,
+   then each item in turn (--i): photo → chip is drawn left to right → label. */
+.image-collage { --start: 400ms; --step: 450ms; }
+.js .image-collage__circle {
+  opacity: 0; transform: scale(.85);
+  transition: opacity .8s ease, transform .9s cubic-bezier(.22, .61, .36, 1);
+}
+.js .collage-item__image {
+  opacity: 0; transform: translateY(3rem) scale(.94);
+  transition: opacity .45s ease, transform .5s cubic-bezier(.22, .61, .36, 1);
+  transition-delay: calc(var(--start) + var(--i) * var(--step));
+}
+.js .highlight-chip__bg {
+  clip-path: inset(0 100% 0 0 round var(--radius-full));
+  transition: clip-path .4s cubic-bezier(.45, .05, .35, 1);
+  transition-delay: calc(var(--start) + var(--i) * var(--step) + 250ms);
+}
+.js .highlight-chip__label {
+  opacity: 0; transform: translateX(-.6rem);
+  transition: opacity .3s ease, transform .3s ease;
+  transition-delay: calc(var(--start) + var(--i) * var(--step) + 500ms);
+}
+.js .image-collage.is-visible .image-collage__circle,
+.js .image-collage.is-visible .collage-item__image,
+.js .image-collage.is-visible .highlight-chip__label { opacity: 1; transform: none; }
+.js .image-collage.is-visible .highlight-chip__bg { clip-path: inset(0 0 0 0 round var(--radius-full)); }
+
+/* =====================================================================
+   CARDS — section with a horizontal track of cards.
+   More cards than fit → the track scrolls horizontally (Controls when present).
+   ===================================================================== */
+.cards {
+  padding: var(--space-section) 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-title-content);
+}
+.cards--accent { background: var(--bg-accent); }
+/* Card Carousel track: the first card starts on column 3 and, scrolled to the end, the last card
+   stops on column 3 from the right — the edges of the centred 832 column ((100% − 832) / 2 = 304 at 1440). */
+.cards__track {
+  --carousel-inset: calc((100% - 83.2rem) / 2);
+  width: 100%;
+  padding: 0 var(--carousel-inset);
+  display: flex; align-items: stretch; gap: var(--grid-gutter);
+  overflow-x: auto; scrollbar-width: none;
+  scroll-padding: 0 var(--carousel-inset);
+}
+.cards__track::-webkit-scrollbar { display: none; }
+/* Card Carousel (Voices from Our Community): the first card starts on column 1 of the grid (90 at 1440),
+   and at the end the last card stops at the right edge of the grid. */
+.cards:not(.cards--showcase):not(.cards--grid) > .cards__track { --carousel-inset: var(--page-pad); }
+.cards--grid .cards__track { width: var(--container); padding: 0; overflow: visible; }
+
+.cards__controls {
+  width: var(--container);
+  display: flex; align-items: center; gap: var(--grid-gutter);
+}
+.cards__arrows { display: flex; gap: .8rem; }
+
+/* Scroll Progress */
+.scroll-progress {
+  flex: 1 0 0; height: 2px;
+  border-radius: var(--radius-full); background: var(--bg-accent);
+  overflow: hidden;
+}
+.scroll-progress__fill {
+  display: block; height: 100%; width: 100%;
+  border-radius: var(--radius-full); background: var(--green-500);
+  transform-origin: left center;
+}
+
+/* CARD SHOWCASE — pinned horizontal scroll (Available Services on Home).
+   The section height = height of its content + horizontal distance (set in hal.js).
+   .cards__pin sticks to the window; the track moves left by the scrolled distance.
+   Starts with the first card on column 3 (the left edge of the centred 832 column: 304 at 1440),
+   ends when the right edge of the last card reaches column 3 from the right (1440 − 304). */
+.cards--showcase { display: block; padding: 0; overflow: clip; }
+.cards--showcase .cards__pin {
+  position: sticky; top: var(--pin-top, 0px);
+  padding: var(--space-section) 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-title-content);
+}
+.cards--showcase .cards__track {
+  overflow: visible; will-change: transform;
+  padding-left: calc(50% - 41.6rem);   /* first card starts on column 3: (100% − 832) / 2 = 304 at 1440 */
+}
+
+/* CARD GRID · horizontal Illustration Cards (What You'll Learn on Program, Figma 228-4712).
+   One 832 column, 20 between cards. Card: 832 × 152, white, line stroke, radius card/M,
+   padding 16 24, title 402 on the left, 20 gap, checklist on the right (Body/M, secondary). */
+.learn { overflow-x: clip; }   /* illustrations near the screen edge never cause a horizontal scroll */
+.learn__list { width: 83.2rem; display: flex; flex-direction: column; gap: 2rem; }
+.learn-card {
+  position: relative;
+  min-height: 15.2rem; padding: 1.6rem 2.4rem;
+  display: flex; align-items: center; gap: 2rem;
+  background: var(--bg-surface); border: 1px solid var(--stroke-line); border-radius: var(--radius-card-m);
+}
+.learn-card:hover { z-index: 2; }   /* the illustration of the hovered card stays above the other cards */
+.learn-card__title { flex: none; width: 40.2rem; margin: 0; }
+.learn-card__points { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .4rem; color: var(--text-secondary); }
+.learn-card__points li { display: flex; align-items: flex-start; gap: .4rem; }
+.learn-card__marker { flex: none; width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; }
+.learn-card__marker::before { content: ""; width: .8rem; height: .8rem; border-radius: .2rem; background: var(--green-500); }
+
+/* Illustration beside its card (218 × 222). Places as in Figma, from the card edges:
+   left ones end ~45 before the card, right ones overlap the card by ~13 with the hand.
+   Hidden: transparent, a little smaller and pushed towards the card, as if it hides behind it.
+   Hover on the card: it comes out (.5s); cursor leaves: it goes back quickly (.3s). */
+.learn-card__mascot {
+  position: absolute; width: 21.8rem; height: 22.2rem; max-width: none;
+  pointer-events: none;   /* the illustration itself never keeps the hover */
+  opacity: 0;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.learn-card__mascot--left  { right: calc(100% + 4.5rem); transform: translateX(4rem) scale(.9) rotate(-6deg); }
+.learn-card__mascot--right { left: calc(100% - 1.3rem);  transform: scaleX(-1) translateX(4rem) scale(.9) rotate(-6deg); }   /* mirrored: hand points left */
+.learn-card:nth-child(1) .learn-card__mascot { top: -3.4rem; }
+.learn-card:nth-child(2) .learn-card__mascot { top: -5rem; }
+.learn-card:nth-child(3) .learn-card__mascot { top: -3.2rem; right: calc(100% + 2.1rem); }
+.learn-card:nth-child(4) .learn-card__mascot { top: -3.1rem; }
+@media (hover: hover) {
+  .learn-card:hover .learn-card__mascot {
+    opacity: 1;
+    transition: opacity .4s ease, transform .5s cubic-bezier(.33, 1, .68, 1);
+  }
+  .learn-card:hover .learn-card__mascot--left  { transform: none; }
+  .learn-card:hover .learn-card__mascot--right { transform: scaleX(-1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn-card__mascot, .learn-card:hover .learn-card__mascot { transition: opacity .2s ease; }
+}
+
+/* Illustration Card · Behavior = Link */
+.illus-card {
+  flex: none; width: 40.4rem;
+  padding: 1.6rem 1.6rem 2.4rem;
+  display: flex; flex-direction: column; gap: 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--stroke-line); border-radius: var(--radius-card-m);
+}
+.illus-card__media {
+  position: relative; width: 37rem; height: 37rem;
+  border-radius: var(--radius-card-s); overflow: hidden;
+  background: var(--illustration-bg);
+}
+.illus-card__illustration { position: absolute; left: -4.4rem; top: -5.6rem; width: 45.7688rem; height: 45.7688rem; }
+.illus-card__illustration img { width: 100%; height: 100%; }
+.illus-card__media .action-btn { position: absolute; right: 2rem; bottom: 1.9rem; }
+.illus-card__body { flex: 1 0 auto; padding: 0 .8rem; display: flex; flex-direction: column; gap: 2rem; }
+.illus-card__body .tag-list { margin-top: auto; }   /* tags stay on one line at the bottom when titles differ in length */
+.illus-card__title { width: 36.4rem; }
+/* Illustration Card · Type = CTA — same size as the other cards, title and button in the centre */
+/* CTA card: title in the centre of the card, button pinned to the bottom (34 from the bottom edge) */
+.illus-card--cta { position: relative; align-items: center; justify-content: center; text-align: center; }
+.illus-card__cta-title { width: 28.2rem; margin: 0; }
+.illus-card--cta .btn { position: absolute; left: 50%; bottom: 3.4rem; transform: translateX(-50%); }
+
+/* Tag List — one line, cut off at the card edge */
+.tag-list { overflow: hidden; color: var(--text-secondary); }
+.tag-list__track {
+  display: flex; align-items: center; gap: .8rem;
+  width: max-content; white-space: nowrap;
+}
+
+/* Illustration Card hover (from the previous version): tags run right to left
+   without stopping (hal.js). The action button opens (see Action Button). */
+
+/* Video Card */
+.video-card {
+  flex: none; width: 30.9rem; height: 50rem;
+  padding: 1.2rem;
+  display: flex;
+  background: var(--bg-accent);
+  border: 1px solid var(--stroke-line); border-radius: var(--radius-card-m);
+}
+.video-card__inner {
+  position: relative; flex: 1;
+  padding: 1.2rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  border-radius: var(--radius-card-s); overflow: hidden;
+}
+.video-card__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-card__description {
+  position: relative;
+  padding: 1.6rem 1.2rem;
+  display: flex; flex-direction: column; gap: .8rem;
+  background: var(--bg-surface); border-radius: var(--radius-card-s);
+}
+.video-card__author { color: var(--text-secondary); }
+
+/* Media Card */
+.media-card {
+  flex: 1 0 0; height: 48.7rem;
+  padding: 2rem 1.6rem 1.6rem;
+  display: flex; flex-direction: column; gap: 2.4rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--stroke-line); border-radius: var(--radius-image);
+}
+.media-card__details { padding: 0 .8rem; display: flex; flex-direction: column; gap: .8rem; white-space: nowrap; }
+.media-card__text { color: var(--text-secondary); }
+.media-card__media {
+  position: relative; flex: 1 0 0;
+  padding: 1.6rem;
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  border-radius: var(--radius-card-s); overflow: hidden;
+}
+.media-card__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media-card__media .action-btn { position: relative; }
+/* Media = Illustration: mint background, character cut by the box (same artwork as the Illustration Card) */
+.media-card__media--illustration { background: var(--illustration-bg); }
+.media-card__illustration { position: absolute; left: -5rem; top: -6rem; width: 45.7688rem; height: 45.7688rem; }
+.media-card__illustration img { width: 100%; height: 100%; }
+
+/* =====================================================================
+   KEY NUMBERS
+   ===================================================================== */
+.key-numbers {
+  padding: var(--space-section) 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-title-content);
+}
+.key-numbers__row { width: 83.2rem; display: flex; gap: var(--grid-gutter); }
+.key-number {
+  position: relative; flex: 1 0 0; height: 17rem;
+  padding: 2rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--bg-accent); border-radius: var(--radius-card-m);
+}
+.key-number__value { width: 20rem; }
+.key-number__text { width: 19rem; color: var(--text-secondary); }
+.key-number__marker { position: absolute; top: 2rem; right: 2rem; }
+
+/* =====================================================================
+   GALLERY CAROUSEL — active photo 1046 × 600 (10 columns), side photos
+   796 × 480, 24 between photos, all centred vertically. Sizes and positions
+   are calculated in hal.js; changes animate (from the previous version).
+   ===================================================================== */
+.gallery-carousel { padding-bottom: var(--space-section); }
+.gallery {
+  --w: 104.6rem; --h: 60rem;     /* active photo; side photo size is in hal.js */
+  position: relative; height: var(--h);
+  overflow: hidden;
+  touch-action: pan-y; user-select: none;
+}
+.gallery__slide {
+  margin: 0;
+  position: absolute; top: 50%; left: 50%;
+  width: var(--w); height: var(--h);
+  border-radius: var(--radius-image); overflow: hidden; cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform .7s cubic-bezier(.65, 0, .35, 1), width .7s cubic-bezier(.65, 0, .35, 1), height .7s cubic-bezier(.65, 0, .35, 1);
+  will-change: transform, width, height;
+}
+.gallery__slide.is-active { cursor: default; }
+.gallery__slide.no-anim { transition: none; }
+.gallery__slide img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* Control (Figma 257-5756): everything on top of the active photo — shade, arrows, full screen,
+   caption, counter. While the photos move it fades out and comes back when the new photo is in place
+   (.is-switching, hal.js), so the shade never sits over a moving photo. */
+.gallery__controls {
+  position: absolute; z-index: 20; top: 0; left: 50%;
+  width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2);
+  pointer-events: none;
+  transition: opacity .35s ease-in-out;
+}
+.gallery__controls.is-switching { opacity: 0; transition-duration: .15s; }
+.gallery__arrow { position: absolute; top: 50%; margin-top: calc(var(--control-m) / -2); pointer-events: auto; }
+.gallery__arrow--prev { left: 1.6rem; }
+.gallery__arrow--next { right: 1.6rem; }
+/* Full screen button — top right corner of the active photo */
+/* Shade — dark gradient from the bottom left corner, so the white caption reads on any photo */
+.gallery__shade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 38.9rem;
+  border-radius: 0 0 var(--radius-image) var(--radius-image);
+  background: linear-gradient(30.76deg, rgba(0, 0, 0, .5) 1.87%, rgba(0, 0, 0, 0) 30.04%);
+}
+/* Counter — bottom centre of the active photo */
+.gallery__counter {
+  position: absolute; left: 50%; bottom: 1.6rem; transform: translateX(-50%);
+  margin: 0; padding: 1.1rem 1.6rem;
+  border-radius: var(--radius-full); background: var(--neutral-0);
+  filter: drop-shadow(.2rem 0 .76rem rgba(0, 0, 0, .1));
+  white-space: nowrap;
+}
+/* Caption — photo credit of the active slide (data-caption-text), white, bottom left.
+   Hidden when the slide has no credit. */
+.gallery__caption {
+  position: absolute; left: 1.6rem; bottom: 1.6rem;
+  margin: 0; padding: .4rem .8rem;
+  color: var(--neutral-0); white-space: nowrap;
+}
+.gallery__caption[hidden] { display: none; }
+
+/* =====================================================================
+   TESTIMONIAL
+   ===================================================================== */
+/* Inset card: 30 from the screen edges (same as the header), rounded corners card/radius/M */
+.testimonial {
+  position: relative; height: 66rem; overflow: hidden; color: var(--text-inverse);
+  margin: 0 3rem; border-radius: var(--radius-card-m);
+}
+.testimonial__bg { position: absolute; inset: 0; }
+.testimonial__media { width: 100%; height: 100%; object-fit: cover; }
+.testimonial__overlay { position: absolute; inset: 0; background: var(--overlay-media); }
+.testimonial__content {
+  position: relative; width: 83.2rem; height: 100%; margin: 0 auto;
+  padding: 3.2rem 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+}
+.testimonial__content .section-label { padding-top: .8rem; }
+.testimonial__quote-block { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2.4rem; }
+.testimonial__mark { width: 5.2rem; height: 5.2rem; }
+.testimonial__quote { text-align: center; perspective: 900px; }
+/* Author under the quote (UI/M, text/hint). Changes with the story: fades out with the old lines,
+   fades in after the new lines have risen. */
+.testimonial__author {
+  color: var(--text-hint); text-align: center;
+  transition: opacity .6s ease, filter .6s ease;
+}
+.testimonial__author.is-leave { opacity: 0; filter: blur(6px); }
+/* Quote Mark: hides with the old quote and comes back with the new one, so it doesn't jump
+   when the new quote has a different number of lines (the block is centred vertically). */
+.testimonial__mark { transition: opacity .6s ease, filter .6s ease; }
+.testimonial__mark.is-leave { opacity: 0; filter: blur(6px); }
+
+/* quote change line by line (from the previous version) */
+.testimonial__quote .line {
+  display: block;
+  transition: opacity 1s ease, filter 1s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--i) * .12s);
+}
+.testimonial__quote.is-pre .line {
+  opacity: 0; filter: blur(18px);
+  transform: translateY(50%) translateZ(-200px) rotateX(10deg);
+  transition: none;
+}
+.testimonial__quote.is-leave .line {
+  opacity: 0; filter: blur(18px);
+  transform: translateY(-40%) translateZ(-200px) rotateX(-10deg);
+  transition-duration: .6s, .6s, .7s;
+  transition-timing-function: ease, ease, cubic-bezier(.55, 0, .7, .4);
+  transition-delay: calc(var(--i) * .06s);
+}
+
+/* Segmented Control (dark) */
+.segmented {
+  height: var(--control-m);
+  padding: .4rem;                                  /* 4 inside the 1px line on every side: segments are 42 high */
+  display: flex; align-items: center;
+  border: 1px solid var(--neutral-400); border-radius: var(--radius-full);
+}
+.segmented__item {
+  height: 100%;
+  padding: 0 var(--button-padding-x);
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-full);
+  font-size: 1.4rem; font-weight: 600; line-height: 1; white-space: nowrap;   /* UI/M */
+  color: var(--text-inverse);
+}
+.segmented__item.is-active { background: var(--neutral-0); color: var(--text-primary); }   /* selected: white */
+
+/* =====================================================================
+   DONATION FORM
+   ===================================================================== */
+.donation-form { padding: var(--space-section) var(--page-pad); }
+.donation-form__box {
+  padding: 4rem;
+  display: flex; align-items: flex-start; gap: 4.8rem;
+  background: var(--bg-accent);
+  border: 1px solid var(--stroke-line); border-radius: 2.4rem;
+}
+.donation-form__panel {
+  flex: 1 0 0; height: 62.4rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--stroke-line); border-radius: 2.4rem;
+}
+.donation-form__form { width: 41.1rem; display: flex; flex-direction: column; align-items: center; gap: 3.2rem; }
+.donation-form__title { text-align: center; }
+.donation-form__options { width: 100%; display: flex; flex-direction: column; gap: 2.4rem; }
+.donation-form__fields { display: flex; flex-direction: column; gap: 1.2rem; }
+.donation-form__action { display: flex; flex-direction: column; align-items: center; gap: 2.4rem; }
+.donation-form__notice { font-size: 1.2rem; font-weight: 600; line-height: normal; text-align: center; }
+.donation-form__side {
+  flex: 1 0 0; height: 62.4rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem;
+}
+.donation-form__illustration { width: 56.4rem; height: 31.9rem; }
+.donation-form__text { width: 46rem; text-align: center; }
+
+/* Choice — segmented options inside the form (frequency, amount) */
+.choice {
+  height: var(--control-m);
+  padding: 0 .5rem;
+  display: flex; align-items: center; gap: 1.2rem;
+  border: 1px solid var(--field-border); border-radius: 8rem;
+}
+.choice__item {
+  flex: 1 0 0; height: 4rem;
+  padding: 0 .4rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6.8rem;
+  font-size: 1.4rem; font-weight: 600; line-height: 1; white-space: nowrap;
+}
+.choice__item.is-active { background: var(--green-500); }
+
+/* Field */
+.field { display: block; }
+.field__input {
+  width: 100%; height: var(--control-m);
+  padding: 0 3.2rem;
+  border: 1px solid var(--field-border); border-radius: 8rem;
+  background: transparent;
+  font-size: 1.4rem; font-weight: 600; line-height: 1; text-align: center;
+  color: var(--text-primary);
+  outline: none;
+}
+.field__input::placeholder { color: var(--placeholder); opacity: 1; }
+
+/* =====================================================================
+   CONTACT MODAL — full-screen pop-up with the contact form.
+   Opens from any element with [data-modal-open="contact"].
+   Motion: the white sheet rises from the bottom, then the content
+   appears item by item (same fade + blur + rise as [data-reveal]).
+   Closing plays it back: content fades out, the sheet slides down.
+   ===================================================================== */
+.modal {
+  /* Form field tokens (Figma: field/*, control/*) */
+  --field-bg: var(--mint-50);              /* field/bg → neutral/50 #F5F4EF */
+  --field-bg-focus: var(--neutral-0);      /* control/bg-focus (checkbox, focus) */
+  --field-stroke: var(--stroke-line);      /* field/border → neutral/200 #E2E0D7 */
+  --field-stroke-hover: #c8c6bc;           /* field/border-hover → neutral/300 */
+  --field-bg-filled: var(--neutral-0);     /* field/bg-on-subtle: Focus and Filled states */
+  --field-bg-error: #fdecec;               /* red/50 */
+  --field-error: #d93f3f;                  /* field/error → red/500 */
+  --field-placeholder: #8a8a8a;            /* field/placeholder → neutral/400 #8A8A8A (CSS --neutral-400 is still the old #3B3B3B until the token rename) */
+  --sheet-duration: .7s;
+  --sheet-ease: cubic-bezier(.33, 1, .68, 1);
+
+  position: fixed; inset: 0; z-index: 200;
+  visibility: hidden;
+  transition: visibility 0s linear 1.15s;   /* stays visible until the sheet and the overlay are gone */
+}
+.modal.is-open { visibility: visible; transition: none; }
+
+/* Page overlay behind the sheet: same as the nav dropdown (black 30% + 2px blur).
+   Fades in first, so the rising white sheet is visible against the dimmed page. */
+.modal__overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.3);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity .3s ease-in-out .85s;   /* closing: fades out after the sheet has slid down */
+}
+.modal.is-open .modal__overlay { opacity: 1; transition: opacity .3s ease-in-out; }
+
+/* White sheet: covers the whole window, rises from the bottom */
+.modal__sheet {
+  position: absolute; inset: 0;
+  background: var(--bg-page);
+  transform: translateY(100%);
+  transition: transform var(--sheet-duration) var(--sheet-ease);
+  will-change: transform;                      /* smooth slide: own compositing layer */
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.modal.is-open .modal__sheet { transform: none; transition-delay: .15s; }   /* opening: starts once the overlay is fading in */
+
+.modal__close {
+  position: absolute; top: 2.4rem; right: 2.4rem; z-index: 1;
+  background: var(--neutral-100);          /* control/neutral/bg #ECEAE4 */
+  transition: background-color .3s ease-in-out;
+}
+@media (hover: hover) { .modal__close:hover { background: var(--stroke-line); } }
+
+/* Content: centred in the window, 52rem wide (Figma 520) */
+.modal__body {
+  min-height: 100%;
+  padding: 10rem var(--page-pad);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.modal__content {
+  width: 100%; max-width: 52rem;
+  display: flex; flex-direction: column; gap: var(--space-title-content);   /* title → form: 48 */
+}
+.modal__title { text-align: center; }
+
+/* Content items appear after the sheet has risen: --i is the order (set in HTML) */
+.js .modal [data-modal-item] {
+  opacity: 0; filter: blur(6px); transform: translateY(3rem);
+  transition: opacity .3s ease, filter .3s ease, transform .3s ease;   /* closing: quick fade */
+}
+.js .modal.is-open [data-modal-item] {
+  opacity: 1; filter: none; transform: none;
+  transition: opacity .8s var(--sheet-ease), filter .8s var(--sheet-ease), transform .9s var(--sheet-ease);
+  transition-delay: calc(.6s + var(--i, 0) * 120ms);   /* starts when the sheet is almost up */
+}
+.js .modal:not(.is-open) .modal__sheet { transition-delay: .15s; }   /* closing: content fades first */
+
+/* Title + lead text (Join the program) */
+.modal__top { display: flex; flex-direction: column; gap: 2.4rem; text-align: center; }
+.modal__lead { color: var(--text-primary); }                           /* Body/M */
+
+/* Select — design system: Dropdown (field) + Dropdown menu + Dropdown item.
+   A button shows the value; the list opens below it, over the content.
+   States: Default, Hover, Open (= Focus look, arrow up), Filled, Error. */
+.select { position: relative; }
+.select__button {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  text-align: left; cursor: pointer;
+}
+.select__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select__value.is-placeholder { color: var(--field-placeholder); }
+.select__arrow { flex: none; width: 2rem; height: 2rem; transition: transform .3s ease-in-out; }
+.select.is-open .select__arrow { transform: rotate(180deg); }
+/* Open and Filled: white + border-hover, as the text field */
+.select.is-open .select__button,
+.select.has-value .select__button { background: var(--field-bg-filled); border-color: var(--field-stroke-hover); }
+.was-submitted .select.is-error .select__button { background: var(--field-bg-error); border-color: var(--field-error); }
+
+/* Menu: 8 below the field, white, line border, radius 24, Shadow/Dropdown.
+   Opens like the nav dropdown: unrolls top-down (clip-path) and fades in. */
+.select__menu {
+  position: absolute; z-index: 5; top: calc(100% + .8rem); left: 0; right: 0;
+  max-height: 30.4rem; overflow-y: auto; overscroll-behavior: contain;   /* ~6 items, then scrolls */
+  padding: 1.2rem 2rem;
+  display: flex; flex-direction: column; gap: .8rem;
+  background: var(--bg-surface, var(--neutral-0));
+  border: 1px solid var(--field-stroke); border-radius: var(--radius-card-m);
+  box-shadow: 0 .8rem 2.4rem rgba(0, 0, 0, .08);                        /* Shadow/Dropdown */
+  outline: none;
+  visibility: hidden; opacity: 0;
+  clip-path: inset(0 0 100% 0 round var(--radius-card-m));
+  transition: clip-path .3s ease-in-out, opacity .2s ease-in-out, visibility 0s linear .3s;
+}
+.select.is-open .select__menu {
+  visibility: visible; opacity: 1;
+  clip-path: inset(0 0 0 0 round var(--radius-card-m));
+  transition: clip-path .3s ease-in-out, opacity .2s ease-in-out;
+}
+/* Dropdown item: 40 high, pill; Hover = control/neutral/bg (one highlight for mouse and keyboard: .is-active, set in JS); Selected = green circle with a tick */
+.select__option {
+  flex: none; height: 4rem;
+  padding: 0 1.2rem 0 1.6rem;
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  border-radius: var(--radius-full);
+  font-size: 1.4rem; font-weight: 600; line-height: 1;                 /* UI/M */
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color .3s ease-in-out;
+}
+.select__option.is-active { background: var(--neutral-100); }
+.select__option[aria-selected="true"]::after {                 /* Figma: Box 3 — green circle 20 with a dark tick */
+  content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--green-500) no-repeat center / 12px 8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 3.8l2.9 2.9L11 1' stroke='%231C1C1C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Contact form */
+.contact-form { display: flex; flex-direction: column; gap: 2.4rem; }
+.contact-form .btn { width: 100%; }
+
+/* Form Field — design system: Text Field (label + input) and Textarea.
+   States (Figma variants): Default, Hover, Focus, Filled, Error. */
+.form-field { display: flex; flex-direction: column; gap: .8rem; }
+.form-field__label { color: var(--text-primary); }                    /* Body/S, text/primary */
+.form-field__input {
+  width: 100%; height: var(--control-m);
+  padding: 0 2rem;
+  border: 1px solid var(--field-stroke); border-radius: var(--radius-full);
+  background: var(--field-bg);
+  font: inherit; font-size: 1.4rem; font-weight: 600; line-height: 1;   /* UI/M */
+  color: var(--text-primary);                                          /* field/label (Filled) */
+  outline: none;
+  transition: border-color .3s ease-in-out, background-color .3s ease-in-out;
+}
+.form-field__input::placeholder { color: var(--field-placeholder); opacity: 1; }
+textarea.form-field__input {
+  height: 16.8rem; padding: 2rem;
+  border-radius: var(--radius-card-m);
+  line-height: 1.4; resize: none;
+}
+/* Hover: border-hover */
+@media (hover: hover) { .form-field__input:hover { border-color: var(--field-stroke-hover); } }
+/* Focus and Filled: white (field/bg-on-subtle) + border-hover */
+.form-field__input:focus,
+.form-field__input:not(.select__button):not(:placeholder-shown) { background: var(--field-bg-filled); border-color: var(--field-stroke-hover); }   /* the Select has its own Filled rule */
+/* Error: shown only after a submit attempt (red/50 + field/error) */
+.was-submitted .form-field__input:invalid { background: var(--field-bg-error); border-color: var(--field-error); }
+
+/* Checkbox — design system: Checkbox (20×20 box in a 24×24 area).
+   Checked = green box (field/border-focus → green/500) with a dark 12×8 tick (neutral/900). */
+.checkbox { position: relative; display: inline-flex; align-items: center; gap: .8rem; cursor: pointer; font-size: 1.4rem; font-weight: 500; line-height: 1.1; }
+.checkbox__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.checkbox__box {
+  flex: none; width: 2.4rem; height: 2.4rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.checkbox__box::before {                              /* control/bg + control/border */
+  content: ""; width: 20px; height: 20px;            /* px: keeps the tick centred without sub-pixel offsets */
+  box-sizing: border-box;
+  border: 1px solid var(--field-stroke); border-radius: 4px;
+  background: var(--field-bg) no-repeat center / 12px 8px;
+  transition: background-color .3s ease-in-out, border-color .3s ease-in-out;
+}
+@media (hover: hover) { .checkbox:hover .checkbox__box::before { border-color: var(--field-stroke-hover); } }     /* Hover */
+.checkbox__input:checked + .checkbox__box::before {   /* Checked */
+  border-color: var(--green-500);
+  background-color: var(--green-500);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 3.8l2.9 2.9L11 1' stroke='%231C1C1C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.checkbox__input:focus-visible + .checkbox__box::before { border-color: var(--field-stroke-hover); }                 /* Focus */
+.checkbox__input:focus-visible:not(:checked) + .checkbox__box::before { background-color: var(--field-bg-focus); }
+.was-submitted .checkbox__input:invalid + .checkbox__box::before { background-color: var(--field-bg-error); border-color: var(--field-error); }   /* Error */
+
+/* =====================================================================
+   LOGO CAROUSEL — moves continuously and slowly from right to left
+   ===================================================================== */
+.logo-carousel {
+  padding: var(--space-section) 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-title-content);
+  overflow: hidden;
+}
+.logo-carousel__viewport { width: 100%; overflow: hidden; }
+.logo-carousel__track {
+  display: flex; gap: var(--grid-gutter);
+  width: max-content;
+  padding-left: var(--page-pad);
+}
+.logo-card {
+  flex: none; width: 19rem; height: 19rem;
+  padding: 1.6rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-card-m);
+}
+.logo-card img { object-fit: cover; }
+.js .logo-carousel__track.is-running,
+.js .photo-strip__track.is-running { animation: logo-marquee var(--duration, 40s) linear infinite; }
+@keyframes logo-marquee {
+  to { transform: translateX(calc(var(--loop) * -1)); }
+}
+
+/* =====================================================================
+   FOOTER (global)
+   ===================================================================== */
+.site-footer {
+  padding: 7.2rem var(--page-pad) 4rem;
+  display: flex; flex-direction: column; gap: 15rem;
+  background: var(--bg-inverse); color: var(--text-inverse);
+}
+.site-footer__top { display: flex; align-items: flex-start; gap: var(--grid-gutter); }
+.site-footer__brand { width: 29.7rem; display: flex; flex-direction: column; align-items: flex-start; gap: 3.2rem; }
+.site-footer__message { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+.site-footer__nav { width: 61.8rem; display: flex; align-items: flex-start; gap: var(--grid-gutter); }
+.footer-col { width: 19.2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+.footer-col--stack { gap: 4rem; }
+.footer-col:last-child { width: 20rem; }
+.footer-col__block { display: flex; flex-direction: column; gap: 1.2rem; }
+.footer-col__links { display: flex; flex-direction: column; gap: .8rem; color: var(--text-hint); }
+.footer-col__accent { display: inline-flex; align-items: center; gap: .4rem; color: var(--text-accent); }
+.footer-col__accent img { width: 1.2rem; height: 1.6rem; margin: .2rem .4rem; }
+.site-footer__contact { width: 29.7rem; display: flex; flex-direction: column; gap: 4rem; }
+.contact-list { display: flex; flex-direction: column; gap: 1.2rem; color: var(--text-hint); }
+.contact-list__item { display: flex; align-items: center; gap: 1.2rem; }
+.contact-list__item--top { align-items: flex-start; }
+.contact-list__icon { position: relative; flex: none; width: 2rem; height: 2rem; }
+.contact-list__icon img { position: absolute; }
+.contact-list__pin   { left: .25rem;  top: .1667rem; width: 1.5rem;    height: 1.8107rem; }
+.contact-list__phone { left: .25rem;  top: .25rem;   width: 1.5rem;    height: 1.5rem; }
+.contact-list__mail  { left: .1667rem; top: .25rem;  width: 1.6667rem; height: 1.5rem; }
+.contact-list__strong { color: var(--text-inverse); }
+.site-footer__social { display: flex; flex-direction: column; gap: 2rem; }
+.social-list { display: flex; gap: 1.2rem; }                     /* Footer / Social Media: plain green icons, 12 apart */
+.social-link { width: 2.4rem; height: 2.4rem; display: flex; align-items: center; justify-content: center; }
+.social-link img { width: 2rem; height: 2rem; }
+.site-footer__bottom { display: flex; flex-direction: column; gap: 1.2rem; }
+.site-footer__divider { height: 1px; background: rgba(217, 217, 217, .2); }
+.site-footer__row { display: flex; align-items: center; justify-content: space-between; }
+.site-footer__copy { color: rgba(255, 255, 255, .39); }
+.site-footer__legal { display: flex; gap: 1.2rem; }
+
+/* =====================================================================
+   PAGE HERO (inner pages) — breadcrumbs, title, subtitle, buttons. Centred.
+   ===================================================================== */
+.page-hero {
+  padding: 7rem var(--grid-margin) 10rem;
+  display: flex; flex-direction: column; align-items: center; gap: 4rem;
+  text-align: center;
+}
+.page-hero__titles { display: flex; flex-direction: column; align-items: center; gap: 2.4rem; }
+.page-hero__title { width: 83.2rem; }
+.page-hero__subtitle { width: 56.5rem; color: var(--text-secondary); }
+
+/* Breadcrumbs */
+.breadcrumbs ol { margin: 0; padding: 0; list-style: none; display: flex; align-items: center; gap: .4rem; }
+.breadcrumbs li { display: flex; align-items: center; gap: .4rem; }
+.breadcrumbs li + li::before { content: "/"; padding: .2rem; }        /* Breadcrumb Separator */
+.breadcrumbs a, .breadcrumbs [aria-current] { padding: .2rem 0; }
+.breadcrumbs {
+  font-size: 1.3rem; font-weight: 600; line-height: 1; white-space: nowrap;   /* UI/S */
+  color: var(--text-tertiary);
+}
+.breadcrumbs [aria-current] { color: var(--text-primary); }
+/* Breadcrumb links (Figma: Label / State): Default text/tertiary → Hover text/primary, .3s; mouse devices only */
+.breadcrumbs a { color: inherit; text-decoration: none; transition: color .3s ease-in-out; }
+@media (hover: hover) { .breadcrumbs a:hover { color: var(--text-primary); } }
+.breadcrumbs a:focus-visible { color: var(--text-primary); outline: 2px solid var(--text-primary); outline-offset: 2px; border-radius: .4rem; }
+
+/* PAGE HERO · Type = Archive (Programs): no subtitle / buttons, Filter Bar under the title.
+   70 top, 24 breadcrumbs → title, 48 title → chips (24 gap + 24), 48 bottom. */
+.page-hero--archive { padding-bottom: 4.8rem; }
+.page-hero--archive .filter-bar { padding-top: 2.4rem; }
+
+/* Filter Bar + Filter Chip (State = Default / Active). Active chip: aria-pressed="true". */
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; }
+.filter-chip {
+  height: 4.4rem; padding: 0 2rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--stroke-line); border-radius: var(--radius-full);
+  background: var(--bg-accent); color: var(--text-primary);
+  font-family: inherit; font-size: 1.4rem; font-weight: 600; line-height: 1; white-space: nowrap;   /* UI/M */
+  cursor: pointer;
+}
+.filter-chip[aria-pressed="true"] { background: var(--bg-inverse); border-color: var(--bg-inverse); color: var(--text-inverse); }
+.filter-chip { transition: background-color .3s ease-in-out, border-color .3s ease-in-out, color .3s ease-in-out; }
+/* Active (black) chip hover — Figma 257-5696: fill and line #3B3B3B (neutral/400), same timing as the buttons */
+/* Default chip hover — Figma 257-5698: fill #E2E0D7 (stroke/line, same as its line) */
+@media (hover: hover) {
+  .filter-chip:hover { background: var(--stroke-line); }
+  .filter-chip[aria-pressed="true"]:hover { background: var(--neutral-400); border-color: var(--neutral-400); }
+}
+
+/* =====================================================================
+   PROGRAM ARCHIVE — accent background, rounded top (32), 90 top / 100 bottom.
+   Program Grid: 3 equal columns, gap 24. Grid rows stretch every card to the tallest
+   card of its row; a short last row stays on the left (normal grid flow).
+   ===================================================================== */
+.program-archive {
+  padding: 9rem var(--page-pad) var(--space-section);
+  display: flex; flex-direction: column; gap: 2.4rem;
+  background: var(--bg-accent);
+  border-radius: 3.2rem 3.2rem 0 0;
+}
+.program-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 2.4rem; }   /* rows keep their own height while the grid height animates */
+.program-archive__empty { padding: 4rem 0; text-align: center; color: var(--text-secondary); }
+.program-archive__more { display: flex; justify-content: center; }
+.program-archive__more[hidden] { display: none; }
+
+/* Program Card — one "program" post. 404 wide at 1440: 16 / 16 / 20 padding, 20 between media and body.
+   The whole card is a link (the title link is stretched over the card); the Action Button is decoration
+   and opens into "Explore more →" on hover, like on the other cards. */
+.program-card {
+  position: relative;
+  padding: 1.6rem 1.6rem 2rem;
+  display: flex; flex-direction: column; gap: 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--stroke-line); border-radius: var(--radius-card-m);
+}
+.program-card[hidden] { display: none; }
+.program-card__media {
+  position: relative; height: 36.8rem;
+  padding: 1.6rem;
+  display: flex; align-items: flex-end; justify-content: flex-end;   /* Action Button: bottom right */
+  border-radius: var(--radius-card-s); overflow: hidden;
+}
+.program-card__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }   /* WP: featured image, cover */
+.program-card__media .action-btn { position: relative; }
+.program-card__badge {                          /* optional "Age range" field; hidden when empty */
+  position: absolute; top: 1.6rem; left: 1.6rem;
+  padding: .8rem 1.6rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-inverse); color: var(--text-inverse);
+}
+.program-card__body {
+  flex: 1 0 auto;                               /* fills the extra height when the card is stretched */
+  padding: 0 .8rem;
+  display: flex; flex-direction: column; gap: 2rem;
+}
+.program-card__title { margin: 0; }
+.program-card__link { color: inherit; text-decoration: none; }
+.program-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }   /* whole card clickable */
+.program-card__link:focus-visible { outline: none; }
+.program-card:has(.program-card__link:focus-visible) { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.program-card .tag-list { margin-top: auto; padding: .4rem 0; }   /* tags sit at the bottom in a stretched card */
+
+/* =====================================================================
+   HIGHLIGHT CHIPS — one centred row of chips (Highlight Chip: beige, line stroke, 40 high),
+   8 between chips, 24 below the row. Wraps to a second centred line if it does not fit.
+   ===================================================================== */
+.highlight-chips {
+  margin: 0; padding: 0 var(--page-pad) 2.4rem; list-style: none;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem;
+}
+.highlight-chips .chip { border: 1px solid var(--stroke-line); }
+
+/* =====================================================================
+   IMAGE HIGHLIGHTS — static photo 1260 × 660 (12 columns, the whole container), radius image/M.
+   It appears after the page title (common card motion).
+   ===================================================================== */
+.image-highlights { display: flex; justify-content: center; }
+.image-highlights__reveal { --reveal-start: 250ms; }
+.image-highlights__media {
+  position: relative; width: var(--container); height: 66rem;
+  border-radius: var(--radius-image); overflow: hidden;
+}
+.image-highlights__media img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Image Highlights · chips on top (variant, program1.html, Figma 331-7666):
+   a dark gradient at the top (black 30% → 0, 298 high) and one centred row of chips on it,
+   27 from the top, 12 between chips. The chips appear after the photo, one after another. */
+.image-highlights--chips-top .image-highlights__shade {
+  position: absolute; left: 0; right: 0; top: 0; height: 29.8rem; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .3), rgba(0, 0, 0, .015));
+}
+.image-highlights--chips-top .image-highlights__chips {
+  position: absolute; left: 1.6rem; right: 1.6rem; top: 2.7rem;
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem;
+  --reveal-start: 650ms; --reveal-rise: 1.6rem;
+}
+.image-highlights--chips-top .chip { border: 1px solid var(--stroke-line); }
+
+/* =====================================================================
+   FEATURES ON IMAGE — inset card (30 from the edges, radius 24) with a photo background,
+   dark shadows at the top and bottom,
+   title and square tiles in a zigzag (every second tile is 190 lower).
+   The number of tiles can change; the row stays centred.
+   ===================================================================== */
+.features-on-image {
+  position: relative; overflow: hidden;
+  margin: 0 3rem; border-radius: var(--radius-card-m);      /* inset card: 30 from the screen edges, rounded corners */
+  padding: var(--space-section) 0;
+  display: flex; flex-direction: column; align-items: center; gap: 7rem;
+  color: var(--text-inverse);
+}
+.features-on-image__bg { position: absolute; inset: 0; }
+/* photo always covers the whole section, edge to edge on any screen width;
+   at 1440 it is 1523 × 961 as in the design (a little larger than the section) */
+.features-on-image__media {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: max(100%, 152.3rem); height: max(100%, 96.1rem); object-fit: cover;
+}
+.features-on-image__shadow { position: absolute; left: 0; right: 0; height: 33rem; }
+.features-on-image__shadow--top { top: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, .6), rgba(0, 0, 0, 0) 90.987%); }
+.features-on-image__shadow--bottom { bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, .6), rgba(0, 0, 0, 0) 90.987%); }
+.features-on-image .section-head { position: relative; }
+.features-on-image__tiles { position: relative; display: flex; align-items: flex-start; gap: var(--grid-gutter); height: 38rem; }
+.feature-tile {
+  position: relative; flex: none; width: 19rem; height: 19rem;
+  padding: 1.2rem 1.6rem;
+  background: var(--bg-page); border-radius: var(--radius-card-s);
+  color: var(--text-primary);
+}
+.feature-tile:nth-child(even) { margin-top: 19rem; }
+.feature-tile__title { width: 15rem; }
+.feature-tile .marker { position: absolute; right: 1.2rem; bottom: 1.2rem; }
+
+/* =====================================================================
+   CARDS · Who Is This Program For? (Figma 327-6711) — section head + 4 × 2 grid on the container,
+   24 between cards, cards 296 × 297 at 1440, radius 24.
+   Text card: beige, Body/M centred in the middle (206 wide), marker 24 from the right, 20 from the bottom.
+   Photo card: the photo covers the whole card.
+   ===================================================================== */
+.who {
+  padding: var(--space-section) 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-title-content);
+}
+.who__grid {
+  width: var(--container); margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem;
+}
+.who-card {
+  position: relative; height: 29.7rem; overflow: hidden;
+  border-radius: var(--radius-card-m); background: var(--bg-accent);
+}
+.who-card--text { display: flex; align-items: center; justify-content: center; padding: 2.4rem; }
+.who-card__title { width: 20.6rem; margin: 0; text-align: center; }
+.who-card--text .marker { position: absolute; right: 2.4rem; bottom: 2rem; }
+.who-card--image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Illustration Card · Layout = Title on top (no button, no tags) */
+.illus-card--title-top { padding: 1.6rem; }
+.illus-card--title-top .illus-card__body { flex: 1 0 auto; }   /* title area grows, so illustrations line up when titles differ in length */
+.illus-card--title-top .illus-card__illustration { top: -5.5rem; }
+
+/* =====================================================================
+   TABS SHOWCASE (What You'll Be Ready For) — centred Section Head on top, 48 below it:
+   panel on the left (832), tabs on the right (380).
+   One panel per tab; only the active one is shown (hal.js §10).
+   Panel: label, title, round photo in a white ring and 4 Highlight Chips.
+   Switching is soft: the old panel fades out while the new one fades in; then the photo
+   appears and the chips follow in a loose order (same motion as Image Highlights).
+   ===================================================================== */
+.tabs-showcase { padding: var(--space-section) var(--page-pad); display: flex; flex-direction: column; align-items: center; gap: var(--space-title-content); }
+.tabs-showcase__body { width: var(--container); display: flex; align-items: flex-start; gap: 4.8rem; }
+/* Side: the tabs, top-aligned with the panel; sits on the right */
+.tabs-showcase__side { order: 2; flex: 1 0 0; display: flex; flex-direction: column; }
+.tabs-showcase__list { display: flex; flex-direction: column; gap: .4rem; }
+.tab-item {
+  width: 100%; padding: 2rem;
+  display: flex; align-items: center; gap: .8rem;
+  border: 1px solid transparent; border-radius: var(--radius-card-s);
+  text-align: left; color: var(--text-primary);
+  transition: background-color .4s ease-in-out, border-color .4s ease-in-out, padding .4s cubic-bezier(.33, 1, .68, 1);
+}
+/* caret: takes no room until the tab is active, then slides in */
+.tab-item__caret {
+  width: 0; height: 2rem; flex: none; opacity: 0; margin-right: -.8rem;
+  transition: width .4s cubic-bezier(.33, 1, .68, 1), margin .4s cubic-bezier(.33, 1, .68, 1), opacity .3s ease-in-out;
+}
+.tab-item.is-active {
+  padding: 2.4rem 1.6rem 2.4rem 2rem;   /* Figma 24/24/24/20 with a 10 gap; 16 right and 8 gap so the longest title stays on one line */
+  background: var(--bg-accent); border-color: var(--stroke-line);
+}
+.tab-item.is-active .tab-item__caret { width: 2rem; margin-right: 0; opacity: 1; }
+
+/* Panels: stacked in one place so they can cross-fade */
+.tab-panels { position: relative; flex: none; width: 83.2rem; height: 61.4rem; }
+.tab-panel {
+  position: absolute; inset: 0;
+  border-radius: var(--radius-card-s); background: var(--bg-accent);
+  overflow: hidden;
+  opacity: 0; visibility: hidden;
+  transition: opacity .45s ease-in-out, visibility 0s linear .45s;
+}
+.tab-panel.is-active { opacity: 1; visibility: visible; transition: opacity .45s ease-in-out; }
+.tab-panel[hidden] { display: none; }
+.tab-panel__head {
+  position: absolute; left: 0; right: 0; top: 2.4rem;
+  display: flex; flex-direction: column; align-items: center; gap: .8rem;
+  text-align: center;
+}
+.tab-panel__label {                                     /* Category Label: Label style on a white pill */
+  margin: 0; padding: 1.1rem 1.6rem;
+  border-radius: var(--radius-full); background: var(--neutral-0);
+  font-size: 1.2rem; font-weight: 600; line-height: 1.1; text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.tab-panel__media { position: absolute; left: 6.4rem; top: 12.9rem; width: 70rem; height: 42.8rem; }
+/* Photo: 428 circle inside a white 452 ring with a line (Figma: Frame 593) */
+.tab-panel__photo {
+  position: absolute; left: 12.4rem; top: -1.2rem;
+  width: 45.2rem; height: 45.2rem; padding: 1.2rem;
+  border-radius: 50%; background: var(--neutral-0); border: 1px solid var(--stroke-line);
+}
+.tab-panel__photo-inner { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.tab-panel__photo-inner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tab-panel__photo-inner img.is-placed {              /* crop from Figma for the first photo */
+  inset: auto; left: -11.9rem; top: -20.3rem; width: 57.6rem; height: 86.2rem;
+}
+/* Chips: each one lies at least 40% on the photo, whatever its text length.
+   The left of every chip is the edge of the photo circle at the chip's height (photo centre 35 / 21.4,
+   radius 21.4); left chips are moved 55% of their width out, right chips 45% — so 45% stays on the photo. */
+.tab-panel__chips .chip { position: absolute; }
+.tab-panel__chips .chip:nth-child(1) { left: 18.8rem; top: 5.4rem;  transform: translateX(-55%); }   /* left side  */
+.tab-panel__chips .chip:nth-child(2) { left: 55.5rem; top: 13.4rem; transform: translateX(-45%); }   /* right side */
+.tab-panel__chips .chip:nth-child(3) { left: 15.4rem; top: 27.9rem; transform: translateX(-55%); }   /* left side  */
+.tab-panel__chips .chip:nth-child(4) { left: 51.6rem; top: 32.9rem; transform: translateX(-45%); }   /* right side */
+
+/* Appear: photo first, then the chips in a loose order (top left, bottom right, then the others) */
+.js .tab-panel__photo {
+  opacity: 0; filter: blur(6px); scale: .96;
+  transition: opacity .8s cubic-bezier(.33, 1, .68, 1), filter .8s cubic-bezier(.33, 1, .68, 1), scale .9s cubic-bezier(.33, 1, .68, 1);
+}
+.js .tab-panel__chips .chip {
+  opacity: 0; filter: blur(6px); translate: 0 1.6rem;
+  transition: opacity .7s cubic-bezier(.33, 1, .68, 1), filter .7s cubic-bezier(.33, 1, .68, 1), translate .8s cubic-bezier(.33, 1, .68, 1);
+}
+.js .tab-panel__chips .chip:nth-child(1) { --d: 0ms; }
+.js .tab-panel__chips .chip:nth-child(4) { --d: 120ms; }
+.js .tab-panel__chips .chip:nth-child(2) { --d: 380ms; }
+.js .tab-panel__chips .chip:nth-child(3) { --d: 560ms; }
+.js .tab-panel.is-in .tab-panel__photo { opacity: 1; filter: none; scale: 1; }
+.js .tab-panel.is-in .tab-panel__chips .chip { opacity: 1; filter: none; translate: 0 0; transition-delay: calc(.5s + var(--d)); }
+
+/* =====================================================================
+   STEPS WITH IMAGE — photo on the left (stretches to the height of the content),
+   numbered steps joined by a line, buttons.
+   ===================================================================== */
+.steps-image {
+  padding: var(--space-section) var(--page-pad);
+  display: flex; align-items: stretch; gap: 7rem;
+  background: var(--bg-accent);
+}
+.steps-image__media {
+  position: relative; flex: none; width: 51.1rem;
+  border-radius: var(--radius-image); overflow: hidden;
+}
+.steps-image__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.steps-image__content { flex: 1 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-title-content); }
+.steps { width: 100%; }
+.step { display: flex; gap: 2rem; }
+.step__marker { flex: none; width: 4rem; display: flex; flex-direction: column; align-items: center; }
+.step__number {
+  flex: none; width: 4rem; height: 4rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--stroke-line); border-radius: var(--radius-full);
+  background: var(--bg-accent); color: var(--text-secondary);
+}
+.step__line { flex: 1 0 0; width: 1px; background: var(--stroke-line); }
+.step__body { flex: 1 0 0; display: flex; align-items: flex-start; gap: 2rem; padding: .6rem 0 4.8rem; }
+.step:last-child .step__body { padding-bottom: 2rem; }
+.step:last-child .step__line { display: none; }
+.step__title { flex: 1 0 0; }
+.step__text { flex: none; width: 25.6rem; color: var(--text-secondary); }
+
+/* Gallery Carousel with a Section Head */
+.gallery-carousel--head { padding-top: var(--space-section); display: flex; flex-direction: column; gap: var(--space-title-content); }
+
+/* =====================================================================
+   FAQ — accordion. One question opens at a time is not required: each item
+   opens and closes on its own (hal.js). No animation.
+   ===================================================================== */
+.faq {
+  padding: var(--space-section) 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-title-content);
+  background: var(--bg-accent);
+}
+.faq__list { width: 83.2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--stroke-line); border-radius: var(--radius-card-m);
+}
+.faq-item__header {
+  width: 100%; padding: 2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  text-align: left; color: var(--text-primary);
+}
+.faq-item__question { flex: 1 0 0; }
+.faq-item__icon { flex: none; width: 2rem; height: 2rem; transition: transform .3s ease; }
+.faq-item__header[aria-expanded="true"] .faq-item__icon { transform: rotate(180deg); }
+/* Panel: its height animates 0 ↔ content height (hal.js section 11, reference: tastego.pl).
+   The padding sits on the inner text, so the panel can collapse to 0. */
+.faq-item__panel { overflow: hidden; transition: height .3s ease; }
+.faq-item__panel[hidden] { display: none; }
+.faq-item__answer { padding: 0 2rem 2rem; color: var(--text-secondary); }   /* Body/M; 20 between question and answer */
+
+/* =====================================================================
+   CTA BANNER — box with a title, buttons and two illustrations.
+   ===================================================================== */
+.cta-banner { padding: var(--space-section) var(--page-pad); }
+.cta-banner__box {
+  position: relative;
+  padding: 7rem 4rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-accent);
+  border: 1px solid var(--stroke-line); border-radius: 2.4rem;
+}
+.cta-banner__content { position: relative; z-index: 1; width: 44.6rem; display: flex; flex-direction: column; align-items: center; gap: 2.4rem; text-align: center; }
+.cta-banner__illustration { position: absolute; top: 3.2rem; width: 25.9567rem; height: 25.9565rem; }
+.cta-banner__illustration--left { left: 5.5rem; }
+.cta-banner__illustration--right { left: 95.94rem; top: 3.3rem; transform: scaleX(-1); }   /* mirrored, as in the design */
+
+/* =====================================================================
+   PHOTO STRIP — row of photos (low 404 × 316 and tall 404 × 560, top aligned)
+   moving continuously from right to left, same speed as the Logo Carousel (hal.js).
+   ===================================================================== */
+.photo-strip { padding-bottom: var(--space-section); overflow: hidden; }
+.photo-strip__viewport { overflow: hidden; }
+.photo-strip__track { display: flex; align-items: flex-start; gap: var(--grid-gutter); width: max-content; }
+.photo-strip__item {
+  flex: none; width: 40.4rem; height: 31.6rem;
+  border-radius: var(--radius-image); overflow: hidden;
+}
+.photo-strip__item--tall { height: 56rem; }
+.photo-strip__item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* =====================================================================
+   STATS — numbers in green boxes that grow from left to right (160 → 250),
+   bottom aligned, text under each box.
+   ===================================================================== */
+.stats {
+  padding: var(--space-section) var(--page-pad);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-title-content);
+}
+.stats__row { width: var(--container); display: flex; align-items: flex-end; gap: var(--grid-gutter); }
+.stat { flex: 1 0 0; display: flex; flex-direction: column; gap: 1.6rem; }
+.stat__box { position: relative; height: 16rem; }   /* place of the box; the green fill grows inside it */
+.stat__fill {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
+  overflow: hidden;                    /* no padding, so the box can start from 0 height */
+  border-radius: var(--radius-card-s); background: var(--green-500);
+}
+/* Appear animation (as on realfood.gov): when the block comes into view each box grows
+   from the bottom (0 → full height) while its number counts up from 0 (hal.js).
+   2s, easing cubic-bezier(.16, 1, .3, 1), each next box starts .15s later (--i). Plays once. */
+.js .stat__fill { height: 0; }
+.js .stat.is-in .stat__fill {
+  height: 100%;
+  transition: height 2s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * .15s);
+}
+.stat:nth-child(2) { --i: 1; }   /* position — used for the animation delay */
+.stat:nth-child(3) { --i: 2; }
+.stat:nth-child(4) { --i: 3; }
+.stat:nth-child(2) .stat__box { height: 19rem; }
+.stat:nth-child(3) .stat__box { height: 22rem; }
+.stat:nth-child(4) .stat__box { height: 25rem; }
+.stat__value { margin: 2rem; white-space: nowrap; }   /* 20 from the top left corner of the box */
+
+/* Features on Image · Cards = With text (297 × 250, title + text), photo without shadows */
+.features-on-image--text { padding: var(--space-section) 0; }
+.features-on-image__media--top {
+  top: -15rem; transform: translateX(-50%);
+  width: max(100%, 225.6rem); height: auto; aspect-ratio: 4096 / 2731;
+}
+.features-on-image__tiles--text { height: 50rem; }
+.feature-tile--text {
+  width: 29.7rem; height: 25rem; padding: 2rem;
+  display: flex; flex-direction: column; gap: 1.2rem;
+  border-radius: var(--radius-card-m);
+}
+.features-on-image__tiles--text .feature-tile:nth-child(even) { margin-top: 25rem; }
+.feature-tile--text .marker { right: 2rem; bottom: 2rem; }
+.feature-tile__text { color: var(--text-secondary); }
+
+/* Media Card · Type = Info (Ways to Collaborate): accent background, title + text, photo 372 high, not clickable */
+.media-card--info {
+  flex: none; width: 40.4rem; height: 54rem;
+  padding: 2.4rem 1.6rem 1.6rem;
+  background: var(--bg-accent);
+}
+.media-card--info .media-card__details { flex: 1 0 0; white-space: normal; }
+.media-card--info .media-card__text { width: 36.2rem; }
+.media-card--info .media-card__media { flex: none; height: 37.2rem; padding: 0; }
+
+/* =====================================================================
+   CARD STACK — Split Cards. While the page scrolls each next card comes up from below
+   and lies on top; the cards underneath move back (16 higher, 34 narrower) (hal.js).
+   ===================================================================== */
+.card-stack { position: relative; background: var(--bg-accent); overflow: clip; }
+.card-stack__pin {
+  position: sticky; top: var(--pin-top, 0px);
+  padding: var(--space-section) var(--page-pad);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-title-content);
+}
+.card-stack__stack { position: relative; width: var(--container); height: 63rem; }
+.split-card {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 59.8rem;
+  padding: 1.6rem;
+  display: flex; gap: 3.6rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--stroke-line); border-radius: var(--radius-card-m);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+/* before the script runs only the first card is shown; the others wait below the window */
+.split-card:nth-child(n+2) { transform: translateY(100vh); }
+.split-card__content {
+  flex: 1 0 0; padding: 2rem 2.4rem 2.4rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.split-card__main { display: flex; flex-direction: column; align-items: flex-start; gap: 2.4rem; }
+.split-card__counter + .split-card__details { margin-top: -1.2rem; }   /* counter → title 12 (Figma: Top, gap 12); the rest of Main keeps 24 */
+/* Counter: "1 / 3" — which card of the stack this is (Body/S on a bg/accent pill) */
+.split-card__counter {
+  margin: 0; padding: 1.1rem 1.6rem;
+  border-radius: var(--radius-full); background: var(--bg-accent); color: var(--text-primary);
+}
+.split-card__details { display: flex; flex-direction: column; gap: 1.2rem; }
+.split-card__text { color: var(--text-secondary); }
+.split-card__media { position: relative; flex: 1 0 0; border-radius: var(--radius-card-s); overflow: hidden; }
+.split-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 9% 42%; }
+.split-card__media img.is-cropped { object-position: 50% 50%; }   /* image already cropped to the frame in Figma */
+
+/* Checklist */
+.checklist { display: flex; flex-direction: column; gap: 1.2rem; }
+.checklist__items { display: flex; flex-direction: column; gap: .4rem; }
+.checklist__item {
+  display: flex; align-items: center; gap: .8rem; padding: .2rem 0;
+  font-size: 1.4rem; font-weight: 600; line-height: 1;   /* UI/M */
+  color: var(--text-secondary);
+}
+
+
+/* =====================================================================
+   HEADING ANIMATION [data-split] (from the previous version)
+   Text is split into words (hal.js); every word knows its line (--li).
+   Lines appear one after another from below, out of depth and blur.
+   ===================================================================== */
+[data-split] .sw { display: inline-block; }
+.js [data-split] .sw {
+  opacity: 0; filter: blur(18px);
+  transform: perspective(900px) translateY(50%) translateZ(-200px) rotateX(10deg);
+  transition: opacity 1s ease, filter 1s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--split-delay, 0ms) + var(--li, 0) * 120ms);
+}
+.js [data-split].is-in .sw { opacity: 1; filter: blur(0); transform: none; }
+.js [data-split].no-anim .sw { transition: none; }
+
+/* CARD REVEAL [data-reveal] — calm version (Features on Image): every card rises 3rem,
+   fades in and loses a light blur, one after another left to right (120ms apart),
+   starting just after the section title. --i is set in hal.js. */
+.js [data-reveal] > *, .js [data-reveal-item] {
+  opacity: 0; filter: blur(6px);
+  transform: translateY(var(--reveal-rise, 3rem));
+  transition: opacity .8s ease, filter .8s ease, transform .9s cubic-bezier(.33, 1, .68, 1);
+  transition-delay: calc(var(--reveal-start, 200ms) + var(--i, 0) * 120ms + var(--reveal-delay, 0ms));
+}
+.js [data-reveal].is-in > *, .js [data-reveal-item].is-in { opacity: 1; filter: blur(0); transform: none; }
+.js [data-reveal].no-anim > *, .js [data-reveal-item].no-anim { transition: none; }
+/* [data-reveal-item] — one element with the same motion (e.g. the Image Highlights photo).
+   --reveal-start / --reveal-rise can be changed per block. */
+
+/* ---------- Smooth scrolling (Lenis, see hal.js) — styles required by the library ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical], .lenis [data-lenis-prevent-horizontal] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .modal, .modal__sheet, .modal__overlay, .js .modal [data-modal-item] { transition: none !important; }
+  .select__menu, .select__arrow, .select__option { transition: none !important; }
+  .js .modal [data-modal-item] { filter: none; transform: none; }
+  .js [data-reveal] > *, .js [data-reveal-item] { opacity: 1; filter: none; transform: none; transition: none; }
+  .home-hero__scroll-icon img { animation: none; }
+  .tab-panel, .tab-item, .tab-item__caret, .js .tab-panel__photo, .js .tab-panel__chips .chip { transition: none !important; }
+  .js .tab-panel__photo, .js .tab-panel__chips .chip { opacity: 1; filter: none; scale: 1; translate: 0 0; }
+  .site-header, .site-header .theme-light, .site-header .theme-dark, .site-header__search { transition: none !important; }
+  .testimonial__author, .testimonial__mark { transition: none; }
+  .faq-item__panel, .faq-item__icon { transition: none !important; }
+  .nav-dropdown, .nav-dropdown__links > li, .promo-card, .nav-overlay, .nav-link__caret { transition: none !important; }
+  .js [data-split] .sw,
+  .js .image-collage__circle, .js .collage-item__image, .js .highlight-chip__label {
+    opacity: 1; filter: none; transform: none; transition: none;
+  }
+  .js .highlight-chip__bg { clip-path: none; transition: none; }
+  .js .stat__fill { height: 100%; transition: none; }
+  .gallery__slide { transition: none; }
+  .action-btn, .action-btn__label, .action-btn__label > span, .action-btn__icon { transition: none !important; }
+  .js .logo-carousel__track.is-running, .js .photo-strip__track.is-running { animation: none; }
+}

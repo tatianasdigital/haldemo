@@ -2,475 +2,658 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <title>Healthy Aligned Living — Empowering Youth. Building Brighter Futures.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="v2.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/hal.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="v2">
+<body>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="hero__media" aria-hidden="true">
-      <iframe class="hero__video"
-        src="https://player.vimeo.com/video/1247644098?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;background=1"
-        frameborder="0"
-        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        title="hal" tabindex="-1"></iframe>
-      <div class="hero__overlay"></div>
-      <div class="hero__gradient"></div>
+<!-- =========================================================
+     HOME HERO (block) — full viewport height and width.
+     The global Header sits on top of it (Theme = Transparent).
+     ========================================================= -->
+<section class="home-hero" data-header-theme="dark">
+  <div class="home-hero__bg" aria-hidden="true">
+    <img class="home-hero__media" src="assets/img/hero-video.jpg" alt="">
+    <!-- Background video (Vimeo, muted loop, 4:3). hero-video.jpg (a frame of the video) is the poster until the video plays. -->
+    <iframe class="bg-video bg-video--4x3" data-vimeo data-src="https://player.vimeo.com/video/1247644098?autopause=0&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;background=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="Hero background video"></iframe>
+    <div class="home-hero__overlay"></div>
+    <div class="home-hero__shadow"></div>
+  </div>
+
+  <!-- HEADER (global) -->
+  <header class="site-header site-header--transparent on-dark" data-site-header>
+    <div class="site-header__start">
+      <a class="site-header__logo" href="./"><img class="theme-light" src="assets/img/logo-dark.svg" alt="Healthy Aligned Living" width="130" height="52"><img class="theme-dark" src="assets/img/logo.svg" alt="" width="130" height="52"></a>
     </div>
-
-    <header class="header">
-      <a href="#" class="header__logo"><img src="assets/logo.png" alt="Healthy Aligned Living" width="136" height="54"></a>
-
-
-      <div class="header__actions">
-        <nav class="nav" aria-label="Main">
-          <a href="#" class="nav__link">Get support<img src="assets/icon-caret-down.svg" alt="" width="24" height="24"></a>
-          <a href="#" class="nav__link">Learn &amp; Grow<img src="assets/icon-caret-down.svg" alt="" width="24" height="24"></a>
-          <a href="#" class="nav__link">Get to know us<img src="assets/icon-caret-down.svg" alt="" width="24" height="24"></a>
-          <a href="#" class="nav__link">Get involved<img src="assets/icon-caret-down.svg" alt="" width="24" height="24"></a>
-          <a href="#" class="nav__link">Shop<img src="assets/icon-caret-down.svg" alt="" width="24" height="24"></a>
-        </nav>
-        <a href="#" class="btn btn--green">Donate</a>
+    <!-- Main navigation. Top-level items are NOT links: each one only opens its dropdown
+         (hover with a mouse; click / Enter / Space on touch and keyboard).
+         WordPress: every top-level item has its own dropdown — link list + optional promo card
+         (image, title, button). For now all five dropdowns share the same placeholder content. -->
+    <nav class="site-header__nav" aria-label="Main">
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-1">Get support<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-1">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="programs.html">All programs</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=recovery">Recovery &amp; Emotional Support</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=growth">Personal Growth &amp; Life Skills</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=health">Health &amp; Wellbeing</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=community">Community &amp; Practical Support</a></li>
+            <li><a class="nav-dropdown__link nav-dropdown__link--urgent" href="#">Urgent help<img src="assets/icons/flash.svg" alt="" width="12" height="16"></a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-get-support.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Find the right program</p>
+            <a class="btn btn--white promo-card__btn" href="programs.html">All programs</a>
+          </div>
+        </div>
       </div>
-    </header>
-
-
-    <div class="hero__content">
-      <div class="hero__text">
-        <h1 class="hero__title" data-split><span class="hl-green">Empowering Youth.</span><br>Building Brighter<br>Futures.</h1>
-        <p class="hero__desc">We help young people overcome life's challenges, build confidence, and move forward through education, mentorship, and community support.</p>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-2">Learn &amp; Grow<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-2">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="#">HAL Blog</a></li>
+            <li><a class="nav-dropdown__link" href="#">Youth Stories</a></li>
+            <li><a class="nav-dropdown__link" href="#">Podcast — Aligned Voices</a></li>
+            <li><a class="nav-dropdown__link" href="#">RiseWell App</a></li>
+            <li><a class="nav-dropdown__link" href="#">Free Educational Resources</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-learn-grow.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Faces &amp; Stories</p>
+            <a class="btn btn--white promo-card__btn" href="#">Explore stories</a>
+          </div>
+        </div>
       </div>
-      <div class="hero__actions">
-        <a href="#" class="btn btn--white">Get support</a>
-        <a href="#about" class="btn btn--outline">Learn More</a>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-3">Get to know us<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-3">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="#">About us</a></li>
+            <li><a class="nav-dropdown__link" href="#">Our Space</a></li>
+            <li><a class="nav-dropdown__link" href="collaboration.html">Our Collaborators</a></li>
+            <li><a class="nav-dropdown__link" href="#">Impact &amp; Annual Reports</a></li>
+            <li><a class="nav-dropdown__link" href="#">Community Events</a></li>
+            <li><a class="nav-dropdown__link" href="#">For Parents &amp; Professionals</a></li>
+            <li><a class="nav-dropdown__link" href="#contact" data-modal-open="contact">Contact us</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-get-to-know-us.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">It all starts with people</p>
+            <a class="btn btn--white promo-card__btn" href="#">Discover HAL</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-4">Get involved<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-4">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="index.html#donate">Donate</a></li>
+            <li><a class="nav-dropdown__link" href="#">Volunteer</a></li>
+            <li><a class="nav-dropdown__link" href="#">Become a Mentor</a></li>
+            <li><a class="nav-dropdown__link" href="collaboration.html">Become a Collaborator</a></li>
+            <li><a class="nav-dropdown__link" href="#contact" data-modal-open="contact">Contact us</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-get-involved.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Be part of something bigger</p>
+            <a class="btn btn--white promo-card__btn" href="#">Discover volunteering</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-5">Shop<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-5">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="#">Our Merch</a></li>
+            <li><a class="nav-dropdown__link" href="#">HAL Book</a></li>
+            <li><a class="nav-dropdown__link" href="#">My Account</a></li>
+            <li><a class="nav-dropdown__link" href="#">Orders &amp; Delivery</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-shop.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Shop &amp; Support HAL</p>
+            <a class="btn btn--white promo-card__btn" href="#">Visit our store</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="site-header__end">
+      <button class="icon-btn site-header__search" type="button" aria-label="Search"><img class="theme-light" src="assets/icons/search-dark.svg" alt="" width="20" height="20"><img class="theme-dark" src="assets/icons/search.svg" alt="" width="20" height="20"></button>
+      <a class="btn btn--primary" href="#donate">Donate</a>
+    </div>
+    <div class="nav-overlay" aria-hidden="true"></div>
+  </header>
+
+  <div class="home-hero__content">
+    <h1 class="home-hero__title t-h1" data-split><span class="home-hero__accent">Empowering Youth.</span><br>Building Brighter<br>Futures.</h1>
+    <div class="actions">
+      <a class="btn btn--primary" href="#services">Our programs</a>
+      <a class="btn btn--outline" href="#about">Learn more</a>
+    </div>
+  </div>
+
+  <div class="home-hero__bottom">
+    <ul class="home-hero__highlights">
+      <li class="t-ui-m">For Youth Aged 14–29</li>
+      <li class="marker" aria-hidden="true"></li>
+      <li class="t-ui-m">Free Programs &amp; Services</li>
+      <li class="marker" aria-hidden="true"></li>
+      <li class="t-ui-m">Resilience &amp; Confidence</li>
+      <li class="marker" aria-hidden="true"></li>
+      <li class="t-ui-m">Life Skills</li>
+      <li class="marker" aria-hidden="true"></li>
+      <li class="t-ui-m">Mentorship</li>
+      <li class="marker" aria-hidden="true"></li>
+      <li class="t-ui-m">Community Support</li>
+    </ul>
+    <a class="home-hero__scroll t-ui-m" href="#about">Scroll to Explore<span class="home-hero__scroll-icon" aria-hidden="true"><img src="assets/icons/arrow-down-group.svg" alt="" width="10" height="10"></span></a>
+  </div>
+</section>
+
+<main>
+
+  <div class="spacer" aria-hidden="true"></div>
+  <!-- INTRO STATEMENT (block) -->
+  <section class="intro-statement" id="about">
+    <div class="intro-statement__content">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Who we are</p>
+      <p class="intro-statement__text t-intro" data-split>At HAL, we go beyond traditional education. Through practical learning, mentorship, and guidance, we help young people develop essential life skills, build resilience, and create a more independent future.</p>
+    </div>
+  </section>
+
+  <!-- IMAGE COLLAGE (block) — 4 items at fixed positions around the circle -->
+  <section class="image-collage" data-collage>
+    <div class="image-collage__stage">
+      <div class="image-collage__circle">
+        <h2 class="image-collage__title t-h2" data-split>We help young people to...</h2>
+      </div>
+
+      <div class="collage-item collage-item--support" style="--i:0">
+        <div class="collage-item__image"><img src="assets/img/collage-support.jpg" alt=""></div>
+        <span class="highlight-chip"><span class="highlight-chip__bg"></span><span class="highlight-chip__label"><span class="marker" aria-hidden="true"></span>Find support</span></span>
+      </div>
+      <div class="collage-item collage-item--resilience" style="--i:1">
+        <div class="collage-item__image"><img src="assets/img/collage-resilience.jpg" alt=""></div>
+        <span class="highlight-chip"><span class="highlight-chip__bg"></span><span class="highlight-chip__label"><span class="marker" aria-hidden="true"></span>Build resilience</span></span>
+      </div>
+      <div class="collage-item collage-item--skills" style="--i:2">
+        <div class="collage-item__image"><img src="assets/img/collage-skills.jpg" alt=""></div>
+        <span class="highlight-chip"><span class="highlight-chip__bg"></span><span class="highlight-chip__label"><span class="marker" aria-hidden="true"></span>Develop essential skills</span></span>
+      </div>
+      <div class="collage-item collage-item--future" style="--i:3">
+        <div class="collage-item__image"><img src="assets/img/collage-future.jpg" alt=""></div>
+        <span class="highlight-chip"><span class="highlight-chip__bg"></span><span class="highlight-chip__label"><span class="marker" aria-hidden="true"></span>Shape Their Future</span></span>
       </div>
     </div>
+  </section>
+  <div class="spacer" aria-hidden="true"></div>
 
-    <div class="hero__divider" aria-hidden="true"></div>
+  <!-- CATEGORY CARDS (block) — cards are generated from Program categories.
+       Illustration Card · Behavior = Link: the Action Button links to Programs filtered by category. -->
+  <!-- CARD SHOWCASE (block) — pinned horizontal scroll, no arrows: the page scroll moves the cards.
+       Use sparingly (once per page at most) for a "wow" moment.
+       The first card starts on column 3 (304 from the left at 1440). While the page
+       scrolls down, the section stays on screen and the cards move left; when the right edge of the last card
+       reaches column 3 from the right (304 from the right edge), the page continues scrolling down. -->
+  <section class="cards cards--accent cards--showcase" id="services" data-pin>
+    <div class="cards__pin">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Programs &amp; Services</p>
+      <h2 class="section-head__title t-h2" data-split>Available Services</h2>
+    </div>
+    <div class="cards__track" data-pin-track>
+      <article class="illus-card" data-hover-card>
+        <div class="illus-card__media">
+          <div class="illus-card__illustration"><img src="assets/img/illus-x.svg" alt="" width="458" height="458"></div>
+          <a class="action-btn" href="#" aria-label="Recovery &amp; Emotional Support programs"><span class="action-btn__label t-ui-m" aria-hidden="true"><span>Explore more</span></span><img class="action-btn__icon" src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></a>
+        </div>
+        <div class="illus-card__body">
+          <h3 class="illus-card__title t-h5">Recovery &amp; Emotional Support</h3>
+          <div class="tag-list"><ul class="tag-list__track">
+            <li class="t-ui-s">Addiction Recovery</li><li class="marker" aria-hidden="true"></li>
+            <li class="t-ui-s">Grief Support</li><li class="marker" aria-hidden="true"></li>
+            <li class="t-ui-s">Peer Support</li>
+          </ul></div>
+        </div>
+      </article>
+      <article class="illus-card" data-hover-card>
+        <div class="illus-card__media">
+          <div class="illus-card__illustration"><img src="assets/img/illus-x.svg" alt="" width="458" height="458"></div>
+          <a class="action-btn" href="#" aria-label="Personal Growth &amp; Life Skills programs"><span class="action-btn__label t-ui-m" aria-hidden="true"><span>Explore more</span></span><img class="action-btn__icon" src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></a>
+        </div>
+        <div class="illus-card__body">
+          <h3 class="illus-card__title t-h5">Personal Growth &amp; Life Skills</h3>
+          <div class="tag-list"><ul class="tag-list__track">
+            <li class="t-ui-s">Life Skills</li><li class="marker" aria-hidden="true"></li>
+            <li class="t-ui-s">Personal Coaching</li><li class="marker" aria-hidden="true"></li>
+            <li class="t-ui-s">Mentorship</li>
+          </ul></div>
+        </div>
+      </article>
+      <article class="illus-card" data-hover-card>
+        <div class="illus-card__media">
+          <div class="illus-card__illustration"><img src="assets/img/illus-x.svg" alt="" width="458" height="458"></div>
+          <a class="action-btn" href="#" aria-label="Health &amp; Wellbeing programs"><span class="action-btn__label t-ui-m" aria-hidden="true"><span>Explore more</span></span><img class="action-btn__icon" src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></a>
+        </div>
+        <div class="illus-card__body">
+          <h3 class="illus-card__title t-h5">Health &amp; Wellbeing</h3>
+          <div class="tag-list"><ul class="tag-list__track">
+            <li class="t-ui-s">Boxing Classes</li><li class="marker" aria-hidden="true"></li>
+            <li class="t-ui-s">Free Haircuts</li><li class="marker" aria-hidden="true"></li>
+            <li class="t-ui-s">Fitness &amp; Recreation</li>
+          </ul></div>
+        </div>
+      </article>
+      <article class="illus-card" data-hover-card>
+        <div class="illus-card__media">
+          <div class="illus-card__illustration"><img src="assets/img/illus-x.svg" alt="" width="458" height="458"></div>
+          <a class="action-btn" href="#" aria-label="Community &amp; Practical Support programs"><span class="action-btn__label t-ui-m" aria-hidden="true"><span>Explore more</span></span><img class="action-btn__icon" src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></a>
+        </div>
+        <div class="illus-card__body">
+          <h3 class="illus-card__title t-h5">Community &amp; Practical Support</h3>
+          <div class="tag-list"><ul class="tag-list__track">
+            <li class="t-ui-s">Justice Referrals</li><li class="marker" aria-hidden="true"></li>
+            <li class="t-ui-s">Housing &amp; Shelter</li><li class="marker" aria-hidden="true"></li>
+            <li class="t-ui-s">Essential Resources</li>
+          </ul></div>
+        </div>
+      </article>
+      <!-- Illustration Card · Type = CTA: last card of the carousel, link to the programs page -->
+      <article class="illus-card illus-card--cta">
+        <h3 class="illus-card__cta-title t-h5">Explore All Our Programs</h3>
+        <a class="btn btn--primary" href="programs.html">All programs</a>
+      </article>
+    </div>
+    </div>
+  </section>
 
-    <div class="hero__bar">
-      <ul class="hero__highlights">
-        <li>For Youth Aged 14–29</li>
-        <li class="marker" aria-hidden="true"></li>
-        <li>Free Programs &amp; Services</li>
-        <li class="marker" aria-hidden="true"></li>
-        <li>Resilience &amp; Confidence</li>
-        <li class="marker" aria-hidden="true"></li>
-        <li>Life Skills</li>
-        <li class="marker" aria-hidden="true"></li>
-        <li>Community Support</li>
-        <li class="marker" aria-hidden="true"></li>
-        <li>Mentorship</li>
+  <!-- KEY NUMBERS (block) -->
+  <section class="key-numbers">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>HAL in numbers</p>
+      <h2 class="section-head__title t-h2" data-split>Our Impact</h2>
+    </div>
+    <div class="key-numbers__row">
+      <div class="key-number">
+        <p class="key-number__value t-h3">99.9%</p>
+        <p class="key-number__text t-body-s">Individuals dedicated to a better life</p>
+        <span class="marker key-number__marker" aria-hidden="true"></span>
+      </div>
+      <div class="key-number">
+        <p class="key-number__value t-h3">99.9%</p>
+        <p class="key-number__text t-body-s">Individuals dedicated to a better life</p>
+        <span class="marker key-number__marker" aria-hidden="true"></span>
+      </div>
+      <div class="key-number">
+        <p class="key-number__value t-h3">99.9%</p>
+        <p class="key-number__text t-body-s">Individuals dedicated to a better life</p>
+        <span class="marker key-number__marker" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY CAROUSEL (block) · Section Head off, Spacing top = None -->
+  <section class="gallery-carousel" aria-label="Photo gallery">
+    <div class="gallery" data-gallery>
+      <!-- Each slide: photo + optional caption (title and description). No title = no caption box. -->
+      <figure class="gallery__slide" data-caption-title="Fill for the future 2026" data-caption-text="Photo by Comets Crew"><img src="assets/img/gallery-1.jpg" alt="Guests listening to a speaker at the event" style="object-position: 50% 0%"></figure>
+      <figure class="gallery__slide" data-caption-title="Fill for the future 2026" data-caption-text="Photo by Comets Crew"><img src="assets/img/gallery-2.jpg" alt="Two speakers at the podium" style="object-position: 50% 0%"></figure>
+      <figure class="gallery__slide" data-caption-title="Fill for the future 2026" data-caption-text="Photo by Comets Crew"><img src="assets/img/gallery-3.jpg" alt="Young people and volunteers talking" style="object-position: 50% 0%"></figure>
+      <figure class="gallery__slide" data-caption-title="Fill for the future 2026" data-caption-text="Photo by Comets Crew"><img src="assets/img/gallery-4.jpg" alt="Volunteers at an activity table" style="object-position: 50% 0%"></figure>
+      <figure class="gallery__slide" data-caption-title="Fill for the future 2026" data-caption-text="Photo by Comets Crew"><img src="assets/img/gallery-5.jpg" alt="DJ at the event" style="object-position: 50% 0%"></figure>
+      <figure class="gallery__slide" data-caption-title="Fill for the future 2026" data-caption-text="Photo by Comets Crew"><img src="assets/img/gallery-6.jpg" alt="Gift bags prepared for guests" style="object-position: 50% 0%"></figure>
+      <figure class="gallery__slide" data-caption-title="Fill for the future 2026" data-caption-text="Photo by Comets Crew"><img src="assets/img/gallery-7.jpg" alt="Balloon artist at the event" style="object-position: 50% 29%"></figure>
+      <figure class="gallery__slide" data-caption-title="Fill for the future 2026" data-caption-text="Photo by Comets Crew"><img src="assets/img/gallery-8.jpg" alt="Guests taking a photo together" style="object-position: 50% 33%"></figure>
+      <figure class="gallery__slide" data-caption-title="Fill for the future 2026" data-caption-text="Photo by Comets Crew"><img src="assets/img/gallery-9.jpg" alt="Guest holding a gift bag" style="object-position: 50% 26%"></figure>
+      <div class="gallery__controls">
+        <!-- bottom-left shade under the caption (Figma: Overlay, gradient) -->
+        <div class="gallery__shade" aria-hidden="true"></div>
+        <button class="icon-btn icon-btn--white gallery__arrow gallery__arrow--prev" type="button" aria-label="Previous photo"><img class="caret caret--left" src="assets/icons/caret.svg" alt="" width="20" height="20"></button>
+        <button class="icon-btn icon-btn--white gallery__arrow gallery__arrow--next" type="button" aria-label="Next photo"><img class="caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20"></button>
+        <!-- Caption: photo credit of the active slide (data-caption-text), white text on the shade -->
+        <p class="gallery__caption t-body-s" aria-live="polite" data-caption></p>
+        <p class="gallery__counter t-body-s" aria-live="polite"><span data-current>1</span> / <span data-total>9</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS (block) · Video Card -->
+  <section class="cards">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>In their own words</p>
+      <h2 class="section-head__title t-h2" data-split>Voices from Our Community</h2>
+    </div>
+    <div class="cards__track" data-track>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-1.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">How to deal with difficult emotions</h3>
+            <p class="video-card__author t-body-s">Mary</p>
+          </div>
+        </div>
+      </article>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-2.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">Learning to forgive yourself</h3>
+            <p class="video-card__author t-body-s">Anna</p>
+          </div>
+        </div>
+      </article>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-3.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">Finding hope in challenging situations</h3>
+            <p class="video-card__author t-body-s">Margaret</p>
+          </div>
+        </div>
+      </article>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-4.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">How to build healthy relationships</h3>
+            <p class="video-card__author t-body-s">Amelia</p>
+          </div>
+        </div>
+      </article>
+      <article class="video-card">
+        <div class="video-card__inner">
+          <img class="video-card__poster" src="assets/img/voice-5.jpg" alt="">
+          <div class="video-card__description">
+            <h3 class="video-card__title t-h6">Asking for help is a strength</h3>
+            <p class="video-card__author t-body-s">Jenny</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="cards__controls">
+      <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__fill" data-progress></span></div>
+      <div class="cards__arrows">
+        <button class="icon-btn icon-btn--beige" type="button" aria-label="Previous" data-prev><img class="caret caret--left" src="assets/icons/caret.svg" alt="" width="20" height="20"></button>
+        <button class="icon-btn icon-btn--beige" type="button" aria-label="Next" data-next><img class="caret caret--right" src="assets/icons/caret.svg" alt="" width="20" height="20"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL (block) -->
+  <section class="testimonial" id="testimonial" data-testimonial data-header-theme="dark">
+    <div class="testimonial__bg" aria-hidden="true">
+      <img class="testimonial__media" src="assets/img/testimonial-bg.jpg" alt="">
+      <!-- Background video (Vimeo, muted loop). The photo above is the poster: it is shown until the
+           video starts playing, then the video fades in. WordPress: block field "Video URL" (optional). -->
+      <iframe class="bg-video bg-video--16x9" data-vimeo data-src="https://player.vimeo.com/video/1248026894?autopause=0&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;background=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="Testimonial background video"></iframe>
+      <div class="testimonial__overlay"></div>
+    </div>
+    <div class="testimonial__content">
+      <p class="section-label section-label--inverse"><span class="marker" aria-hidden="true"></span>Real stories, real impact</p>
+      <div class="testimonial__quote-block">
+        <img class="testimonial__mark" src="assets/icons/quote-mark.svg" alt="" width="52" height="52">
+        <p class="testimonial__quote t-h3" data-quote-text>I finally broke the cycle. HAL believed in me before I believed in myself.</p>
+        <p class="testimonial__author t-ui-m" data-quote-author>Michael</p>
+      </div>
+      <div class="segmented segmented--dark" role="tablist" aria-label="Choose a story">
+        <button class="segmented__item is-active" type="button" role="tab" aria-selected="true" data-quote="I finally broke the cycle. HAL believed in me before I believed in myself.">Michael</button>
+        <button class="segmented__item" type="button" role="tab" aria-selected="false" data-quote="I stopped surviving and started living. HAL made that possible.">Ashley</button>
+        <button class="segmented__item" type="button" role="tab" aria-selected="false" data-quote="I joined HAL during one of the darkest times in my life. Here, I found healing, purpose, and a place where I truly belong.">Carrie</button>
+        <button class="segmented__item" type="button" role="tab" aria-selected="false" data-quote="HAL gave me hope when I had none. Now I believe in my future.">Jordan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATION FORM (block) -->
+  <section class="donation-form" id="donate">
+    <div class="donation-form__box">
+      <div class="donation-form__panel">
+        <form class="donation-form__form" action="#" onsubmit="return false">
+          <h2 class="donation-form__title t-h2" data-split>Donate Now</h2>
+          <div class="donation-form__options">
+            <div class="donation-form__fields">
+              <div class="choice" role="radiogroup" aria-label="Frequency" data-choice>
+                <button class="choice__item is-active" type="button" role="radio" aria-checked="true">Monthly</button>
+                <button class="choice__item" type="button" role="radio" aria-checked="false">One off</button>
+              </div>
+              <div class="choice" role="radiogroup" aria-label="Amount" data-choice data-amounts>
+                <button class="choice__item is-active" type="button" role="radio" aria-checked="true">10 CA$</button>
+                <button class="choice__item" type="button" role="radio" aria-checked="false">25 CA$</button>
+                <button class="choice__item" type="button" role="radio" aria-checked="false">50CA$</button>
+                <button class="choice__item" type="button" role="radio" aria-checked="false">100CA$</button>
+              </div>
+              <label class="field">
+                <span class="visually-hidden">Custom amount</span>
+                <input class="field__input" type="text" inputmode="decimal" placeholder="Enter custom amount" data-custom>
+              </label>
+            </div>
+            <div class="donation-form__action">
+              <button class="btn btn--primary btn--block" type="submit">Donate</button>
+              <p class="donation-form__notice">100% Secure Donation</p>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="donation-form__side">
+        <img class="donation-form__illustration" src="assets/img/illus-hearts.svg" alt="" width="564" height="319">
+        <p class="donation-form__text t-h4">Every dollar donated helps us develop support programs and provide essential items for young people.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS (block) · Media Card · 3 cards = grid without controls -->
+  <section class="cards cards--accent cards--grid">
+    <div class="section-head section-head--narrow">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Get involved</p>
+      <h2 class="section-head__title t-h2" data-split>Join Our Family</h2>
+    </div>
+    <div class="cards__track">
+      <article class="media-card">
+        <div class="media-card__details">
+          <h3 class="media-card__title t-h5">Become a Volunteer</h3>
+          <p class="media-card__text t-body-m">Help at events and workshop</p>
+        </div>
+        <div class="media-card__media media-card__media--illustration">
+          <div class="media-card__illustration"><img src="assets/img/illus-x.svg" alt="" width="458" height="458"></div>
+          <a class="action-btn" href="#" aria-label="Become a Volunteer"><span class="action-btn__label t-ui-m" aria-hidden="true"><span>Explore more</span></span><img class="action-btn__icon" src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></a>
+        </div>
+      </article>
+      <article class="media-card">
+        <div class="media-card__details">
+          <h3 class="media-card__title t-h5">Become a Mentor</h3>
+          <p class="media-card__text t-body-m">Guide a young person one-to-one</p>
+        </div>
+        <div class="media-card__media media-card__media--illustration">
+          <div class="media-card__illustration"><img src="assets/img/illus-x.svg" alt="" width="458" height="458"></div>
+          <a class="action-btn" href="#" aria-label="Become a Mentor"><span class="action-btn__label t-ui-m" aria-hidden="true"><span>Explore more</span></span><img class="action-btn__icon" src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></a>
+        </div>
+      </article>
+      <article class="media-card">
+        <div class="media-card__details">
+          <h3 class="media-card__title t-h5">Become a Collaborator</h3>
+          <p class="media-card__text t-body-m">Corporate giving and collaborations</p>
+        </div>
+        <div class="media-card__media media-card__media--illustration">
+          <div class="media-card__illustration"><img src="assets/img/illus-x.svg" alt="" width="458" height="458"></div>
+          <a class="action-btn" href="#" aria-label="Become a Collaborator"><span class="action-btn__label t-ui-m" aria-hidden="true"><span>Explore more</span></span><img class="action-btn__icon" src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- LOGO CAROUSEL (block) — continuous slow movement right to left -->
+  <section class="logo-carousel" id="logo-carousel">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Our friends &amp; allies</p>
+      <h2 class="section-head__title t-h2" data-split>Our Collaborators</h2>
+    </div>
+    <div class="logo-carousel__viewport" data-marquee>
+      <ul class="logo-carousel__track">
+        <li class="logo-card"><img src="assets/img/partner-1.png" alt="Edmonton Elks" style="width:15.8rem;height:9.2rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-2.png" alt="Anderson Career Training Institute" style="width:15rem;height:5.6rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-3.png" alt="ECVO" style="width:15rem;height:8.4rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-4.png" alt="Partner" style="width:15rem;height:8.4rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-5.png" alt="iListen" style="width:12.8rem;height:16.5rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-6.png" alt="Edmonton Seniors Centre" style="width:15rem;height:13.8rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-7.png" alt="Edmonton Elks" style="width:15.8rem;height:9.2rem"></li>
       </ul>
-      <a href="#about" class="hero__scroll">Scroll to Explore</a>
     </div>
   </section>
 
-  <!-- ============ INTRODUCTION ============ -->
-  <section class="intro" id="about">
-    <div class="intro__content">
-      <div class="label label--dark"><span class="label__dot"></span>Who we are</div>
-      <p class="intro__text" data-split>At HAL, we go beyond traditional education. Through practical learning, mentorship, and guidance, we help young people develop essential life skills, build resilience, and create a more independent future.</p>
-    </div>
-  </section>
+</main>
 
-  <!-- ============ PROGRAMS ============ -->
-  <section class="programs" id="programs">
-    <div class="programs__stage">
-      <div class="programs__circle" aria-hidden="true"></div>
-
-      <div class="programs__heading">
-        <h2 class="programs__title" data-split>We help<br>young people<br>to...</h2>
+<!-- FOOTER (global) -->
+<footer class="site-footer" id="footer" data-header-theme="dark">
+  <div class="site-footer__top">
+    <div class="site-footer__brand">
+      <div class="site-footer__message">
+        <a class="site-header__logo" href="./"><img src="assets/img/logo.svg" alt="Healthy Aligned Living" width="130" height="52"></a>
+        <p class="site-footer__slogan t-h4">Empowering Youth. Building Brighter Futures.</p>
+        <p class="t-body-s">Charity no: 755498565 RR 0001</p>
       </div>
-
-      <!-- Появление: круг → Find Support (верх слева) → Build Resilience (верх справа) → Develop Essential Skills (низ справа) → Shape Future (низ слева), по часовой.
-           У каждой карточки сначала фото, затем «рисуется» плашка, затем текст. -->
-      <a href="#" class="pg pg--support" style="--i:0">
-        <div class="pg__img"><img src="assets/p4-support.jpg" alt=""></div>
-        <span class="pg__label pg__label--241">
-          <span class="pg__brush"><span style="inset:-20.54% -2.32% -18.72% -5.77%"><img src="assets/label-brush-241.svg" alt=""></span></span>
-          <span class="pg__text">Find Support</span>
-        </span>
-      </a>
-      <a href="#" class="pg pg--resilience" style="--i:1">
-        <div class="pg__img"><img src="assets/p4-resilience.jpg" alt=""></div>
-        <span class="pg__label pg__label--241">
-          <span class="pg__brush"><span style="inset:-20.54% -2.32% -18.72% -5.77%"><img src="assets/label-brush-241.svg" alt=""></span></span>
-          <span class="pg__text">Build Resilience</span>
-        </span>
-      </a>
-      <a href="#" class="pg pg--skills" style="--i:2">
-        <div class="pg__img"><img src="assets/p4-skills.jpg" alt=""></div>
-        <span class="pg__label pg__label--328">
-          <span class="pg__brush"><span style="inset:-20.54% -2.27% -18.72% -2.92%"><img src="assets/label-brush-328.svg" alt=""></span></span>
-          <span class="pg__text">Develop Essential Skills</span>
-        </span>
-      </a>
-      <a href="#" class="pg pg--future" style="--i:3">
-        <div class="pg__img"><img src="assets/p4-shape.jpg" alt=""></div>
-        <span class="pg__label pg__label--279">
-          <span class="pg__brush"><span style="inset:-20.54% -2.56% -18.72% -5.15%"><img src="assets/label-brush-279.svg" alt=""></span></span>
-          <span class="pg__text">Shape Their Future</span>
-        </span>
-      </a>
+      <a class="btn btn--primary" href="#donate">Donate</a>
     </div>
-  </section>
 
-  <!-- ============ SUPPORT SERVICES ============ -->
-  <section class="services">
-    <div class="services__content">
-      <div class="services__heading">
-        <div class="label"><span class="label__dot"></span>Programs &amp; Services</div>
-        <h2 class="section-title" data-split>Available Support<br>Services</h2>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div class="footer-col">
+        <p class="footer-col__title t-h6">Get support</p>
+        <ul class="footer-col__links t-body-s">
+          <li><a href="#">Find the Right Support</a></li>
+          <li><a href="#">Weekly group sessions</a></li>
+          <li><a href="#">Healing After Loss</a></li>
+          <li><a href="#">SMART Recovery groups for youth 18+</a></li>
+          <li><a href="#">Fitness &amp; Recreation for Healing</a></li>
+          <li><a href="#">Free haircuts</a></li>
+          <li><a href="#">Personal coaching &amp; peer mentorship</a></li>
+          <li><a href="#">Life Skills</a></li>
+          <li><a href="#">Justice System Referrals</a></li>
+          <li><a href="#">Guidance &amp; Referrals</a></li>
+          <li><a href="#">Community Events</a></li>
+          <li><a class="footer-col__accent" href="#">Urgent help<img src="assets/icons/flash.svg" alt="" width="12" height="16"></a></li>
+        </ul>
       </div>
-
-      <div class="services__grid">
-        <a href="#" class="scard">
-          <div class="scard__media"><div class="scard__img"><img src="assets/s-recovery-v6.png" alt=""></div></div>
-          <div class="scard__body"><h3 class="scard__title">Recovery &amp; Emotional Support</h3><div class="scard__tags"><ul class="scard__track"><li>Grief Support</li><li>Peer Support</li><li>Addiction Recovery</li></ul></div></div>
-        </a>
-        <a href="#" class="scard">
-          <div class="scard__media"><div class="scard__img"><img src="assets/s-growth-v6.png" alt=""></div></div>
-          <div class="scard__body"><h3 class="scard__title">Personal Growth &amp; Life Skills</h3><div class="scard__tags"><ul class="scard__track"><li>Personal Coaching</li><li>Mentorship</li><li>Everyday Skills</li></ul></div></div>
-        </a>
-        <a href="#" class="scard">
-          <div class="scard__media"><div class="scard__img"><img src="assets/s-health-v6.png" alt=""></div></div>
-          <div class="scard__body"><h3 class="scard__title">Health &amp; Wellbeing</h3><div class="scard__tags"><ul class="scard__track"><li>Sports &amp; Games</li><li>Recreation</li><li>Self-Care</li></ul></div></div>
-        </a>
-        <a href="#" class="scard">
-          <div class="scard__media"><div class="scard__img"><img src="assets/s-community-v6.png" alt=""></div></div>
-          <div class="scard__body"><h3 class="scard__title">Community &amp; Practical Support</h3><div class="scard__tags"><ul class="scard__track"><li>Community Events</li><li>Social Connection</li><li>Justice Navigation</li></ul></div></div>
-        </a>
-      </div>
-
-      <a href="#" class="btn btn--white services__btn">Explore all programs</a>
-    </div>
-  </section>
-
-  <!-- ============ IMPACT ============ -->
-  <section class="impact">
-    <div class="impact__content">
-      <div class="impact__heading">
-        <div class="label"><span class="label__dot"></span>HAL in numbers</div>
-        <h2 class="impact__title" data-split>Our Impact</h2>
-      </div>
-
-      <div class="stats">
-        <div class="stat" style="--bw:260px; --ml:21px">
-          <div class="stat__brush"><span style="inset:-14.56% -3.13% -13.23% -5.43%"><img src="assets/brush-stat-1.svg" alt=""></span></div>
-          <div class="stat__content">
-            <p class="stat__value">99.9%</p>
-            <p class="stat__desc">Individuals dedicated to a better life</p>
-          </div>
-        </div>
-        <div class="stat" style="--bw:230px; --ml:13px">
-          <div class="stat__brush"><span style="inset:-14.56% -3.57% -13.1% -6.36%"><img src="assets/brush-stat-2.svg" alt=""></span></div>
-          <div class="stat__content">
-            <p class="stat__value">720+</p>
-            <p class="stat__desc">Addiction Recovery Touchpoints</p>
-          </div>
-        </div>
-        <div class="stat" style="--bw:230px; --ml:13px">
-          <div class="stat__brush"><span style="inset:-14.56% -3.57% -13.1% -6.36%"><img src="assets/brush-stat-2.svg" alt=""></span></div>
-          <div class="stat__content">
-            <p class="stat__value">350+</p>
-            <p class="stat__desc">Spiritual moments shared</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Галерея (по образцу airfieldlacaminera.com): центральное фото крупное, соседние уменьшены;
-         при листании лента сдвигается, новое фото плавно увеличивается, старое уменьшается. По кругу. -->
-    <div class="igal" data-igal data-start="1">
-      <div class="igal__slide"><img src="assets/ig-left.jpg" alt=""><div class="igal__cap"><p class="igal__cap-title">Fill For Our Future 2026</p><p class="igal__cap-sub">Photo by Comets Crew</p></div></div>
-      <div class="igal__slide"><img src="assets/ig-main.jpg" alt=""><div class="igal__cap"><p class="igal__cap-title">Fill For Our Future 2026</p><p class="igal__cap-sub">Photo by Comets Crew</p></div></div>
-      <div class="igal__slide"><img src="assets/ig-right.jpg" alt=""><div class="igal__cap"><p class="igal__cap-title">Fill For Our Future 2026</p><p class="igal__cap-sub">Photo by Comets Crew</p></div></div>
-      <div class="igal__slide"><img src="assets/ig-4.jpg" alt=""><div class="igal__cap"><p class="igal__cap-title">Fill For Our Future 2026</p><p class="igal__cap-sub">Photo by Comets Crew</p></div></div>
-      <div class="igal__slide"><img src="assets/ig-5.jpg" alt=""><div class="igal__cap"><p class="igal__cap-title">Fill For Our Future 2026</p><p class="igal__cap-sub">Photo by Comets Crew</p></div></div>
-      <div class="igal__ctrls">
-        <button class="ctrl ctrl--white ctrl--prev" aria-label="Previous photo"><img src="assets/icon-gallery-arrow.svg" alt="" width="24" height="24"></button>
-        <button class="ctrl ctrl--white ctrl--next" aria-label="Next photo"><img src="assets/icon-gallery-arrow.svg" alt="" width="24" height="24"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ COMMUNITY VOICES ============ -->
-  <section class="voices">
-    <div class="sec-head">
-      <div class="label"><span class="label__dot"></span>In their own words</div>
-      <h2 class="section-title" data-split>Voices from Our<br>Community</h2>
-    </div>
-    <div class="slider" data-slider>
-      <div class="slider__track">
-        <article class="voice">
-          <img class="voice__img" src="assets/voice-1.jpg" alt="">
-          <div class="voice__play" aria-hidden="true"><span class="voice__play-btn"><img src="assets/icon-gallery-arrow.svg" alt="" width="32" height="32"></span><span class="voice__play-text">Play video</span></div>
-          <div class="voice__info"><p class="voice__quote">“How to deal with difficult emotions”</p><p class="voice__name">Mary</p></div>
-        </article>
-        <article class="voice">
-          <img class="voice__img" src="assets/voice-2.jpg" alt="">
-          <div class="voice__play" aria-hidden="true"><span class="voice__play-btn"><img src="assets/icon-gallery-arrow.svg" alt="" width="32" height="32"></span><span class="voice__play-text">Play video</span></div>
-          <div class="voice__info"><p class="voice__quote">“Learning to forgive yourself”</p><p class="voice__name">Anna</p></div>
-        </article>
-        <article class="voice">
-          <img class="voice__img" src="assets/voice-3.jpg" alt="">
-          <div class="voice__play" aria-hidden="true"><span class="voice__play-btn"><img src="assets/icon-gallery-arrow.svg" alt="" width="32" height="32"></span><span class="voice__play-text">Play video</span></div>
-          <div class="voice__info"><p class="voice__quote">“Finding hope in challenging situations”</p><p class="voice__name">Margaret</p></div>
-        </article>
-        <article class="voice">
-          <img class="voice__img" src="assets/voice-4.jpg" alt="">
-          <div class="voice__play" aria-hidden="true"><span class="voice__play-btn"><img src="assets/icon-gallery-arrow.svg" alt="" width="32" height="32"></span><span class="voice__play-text">Play video</span></div>
-          <div class="voice__info"><p class="voice__quote">“How to build healthy relationships”</p><p class="voice__name">Amelia</p></div>
-        </article>
-      </div>
-      <div class="slider__ctrls">
-        <button class="ctrl ctrl--mint ctrl--prev" aria-label="Previous"><img src="assets/icon-gallery-arrow.svg" alt="" width="24" height="24"></button>
-        <button class="ctrl ctrl--mint ctrl--next" aria-label="Next"><img src="assets/icon-gallery-arrow.svg" alt="" width="24" height="24"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ IMPACT TESTIMONIAL (видео-фон) ============ -->
-  <section class="tst">
-    <div class="tst__media" aria-hidden="true">
-      <iframe class="tst__video"
-        data-src="https://player.vimeo.com/video/1248026894?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;background=1"
-        frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" title="18205211-uhd_3840_2160_50fps" tabindex="-1"></iframe>
-      <div class="tst__overlay"></div>
-    </div>
-    <div class="label label--white tst__label"><span class="label__dot"></span>Real stories, real impact</div>
-    <div class="tst__content">
-      <div class="tst__marks" aria-hidden="true"><img src="assets/quote-mark.svg" alt=""></div>
-      <blockquote class="tst__quote">I finally broke the cycle. HAL believed in me before I believed in myself.</blockquote>
-    </div>
-    <!-- Тексты отзывов Ashley, Carrie, Jordan — заглушки (пока тот же текст), заменить на реальные -->
-    <div class="tst__nav" role="tablist">
-      <button class="tst__pill is-active" role="tab" data-quote="I finally broke the cycle. HAL believed in me before I believed in myself.">Michael</button>
-      <button class="tst__pill" role="tab" data-quote="I stopped surviving and started living. HAL made that possible.">Ashley</button>
-      <button class="tst__pill" role="tab" data-quote="HAL gave me hope when I had none. Now I believe in my future.">Jordan</button>
-      <button class="tst__pill" role="tab" data-quote="I joined HAL during one of the darkest times in my life. Here, I found healing, purpose, and a place where I truly belong.">Carrie</button>
-    </div>
-  </section>
-
-  <!-- ============ DONATION (Figma 145:1018) ============ -->
-  <section class="donation" id="donate">
-    <div class="donation__box">
-      <form class="dform" onsubmit="return false">
-        <div class="dform__inner">
-          <h2 class="dform__title" data-split>Donate Now</h2>
-          <div class="dform__opts">
-            <div class="seg" data-seg role="radiogroup" aria-label="Frequency">
-              <button type="button" class="seg__btn is-active" role="radio" aria-checked="true">Monthly</button>
-              <button type="button" class="seg__btn" role="radio" aria-checked="false">One off</button>
-            </div>
-            <div class="seg" data-seg data-amounts role="radiogroup" aria-label="Amount">
-              <button type="button" class="seg__btn is-active" role="radio" aria-checked="true">10 CA$</button>
-              <button type="button" class="seg__btn" role="radio" aria-checked="false">25 CA$</button>
-              <button type="button" class="seg__btn" role="radio" aria-checked="false">50 CA$</button>
-              <button type="button" class="seg__btn" role="radio" aria-checked="false">100 CA$</button>
-            </div>
-            <label class="seg seg--input"><input type="text" inputmode="decimal" placeholder="Enter custom amount" aria-label="Custom amount" data-custom></label>
-          </div>
-          <div class="dform__action">
-            <button type="submit" class="dbtn">Donate</button>
-            <p class="dform__note">100% Secure Donation</p>
-          </div>
-        </div>
-      </form>
-      <div class="donation__side">
-        <div class="donation__hearts" aria-hidden="true">
-          <img src="assets/donate-heart-1.svg" alt="">
-          <img src="assets/donate-heart-2.svg" alt="">
-        </div>
-        <p class="donation__text">Every dollar donated helps us develop support programs and provide essential items for young people.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ GET INVOLVED / JOIN OUR FAMILY (Figma 146:1133) ============ -->
-  <section class="join">
-    <div class="sec-head">
-      <div class="label"><span class="label__dot"></span>get involved</div>
-      <h2 class="section-title" data-split>Join Our Family</h2>
-    </div>
-    <div class="join__grid">
-      <article class="join-card">
-        <img class="join-card__img" src="assets/join-volunteer.jpg" alt="">
-        <div class="join-card__box">
-          <div class="join-card__text">
-            <h3 class="join-card__title">Become a Volunteer</h3>
-            <p class="join-card__desc">Share your time, skills, and passion to make a meaningful difference in people's lives.</p>
-          </div>
-          <div class="join-card__actions">
-            <a href="#" class="jbtn jbtn--green">See Opportunities</a>
-          </div>
-        </div>
-      </article>
-      <article class="join-card">
-        <img class="join-card__img" src="assets/join-mentor.jpg" alt="">
-        <div class="join-card__box">
-          <div class="join-card__text">
-            <h3 class="join-card__title">Become a Mentor</h3>
-            <p class="join-card__desc">Share your knowledge and experience to guide, inspire, and empower individuals as they build a better future.</p>
-          </div>
-          <div class="join-card__actions">
-            <a href="#" class="jbtn jbtn--green">See Opportunities</a>
-          </div>
-        </div>
-      </article>
-      <article class="join-card">
-        <img class="join-card__img" src="assets/join-collab.jpg" alt="">
-        <div class="join-card__box">
-          <div class="join-card__text">
-            <h3 class="join-card__title">Become a Collaborator</h3>
-            <p class="join-card__desc">Join forces with HAL to support our initiatives, share resources, and create meaningful opportunities for positive change.</p>
-          </div>
-          <div class="join-card__actions">
-            <a href="#" class="jbtn jbtn--green">See Opportunities</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ PARTNERS ============ -->
-  <section class="partners">
-    <div class="sec-head">
-      <div class="label"><span class="label__dot"></span>HAL in numbers</div>
-      <h2 class="section-title" data-split>Meet Our Partners</h2>
-    </div>
-    <div class="slider slider--partners" data-slider>
-      <div class="slider__track">
-        <article class="partner" tabindex="0">
-          <div class="partner__logo" style="--w:227px; --h:132px; --s:0.553"><img src="assets/partner-0.png" alt="Edmonton Elks"></div>
-          <div class="partner__body">
-            <p class="partner__text">Edmonton Elks Football Club is a Canadian Football League team based in Edmonton, Alberta.</p>
-            <a class="partner__link" href="https://www.goelks.com/" target="_blank" rel="noopener">goelks.com</a>
-          </div>
-        </article>
-        <article class="partner" tabindex="0">
-          <div class="partner__logo" style="--w:150px; --h:84px; --s:0.88"><img src="assets/partner-1.png" alt="ECVO"></div>
-          <div class="partner__body">
-            <p class="partner__text">ECVO — partner of Healthy Aligned Living. Description coming soon.</p>
-            <a class="partner__link" href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a>
-          </div>
-        </article>
-        <article class="partner" tabindex="0">
-          <div class="partner__logo" style="--w:150px; --h:84px; --s:0.88"><img src="assets/partner-2.png" alt="ECF"></div>
-          <div class="partner__body">
-            <p class="partner__text">ECF — partner of Healthy Aligned Living. Description coming soon.</p>
-            <a class="partner__link" href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a>
-          </div>
-        </article>
-        <article class="partner" tabindex="0">
-          <div class="partner__logo" style="--w:150px; --h:56px; --s:1"><img src="assets/partner-3.png" alt="Anderson Career Training Institute"></div>
-          <div class="partner__body">
-            <p class="partner__text">Anderson Career Training Institute — partner of Healthy Aligned Living. Description coming soon.</p>
-            <a class="partner__link" href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a>
-          </div>
-        </article>
-        <article class="partner" tabindex="0">
-          <div class="partner__logo" style="--w:128px; --h:165px; --s:0.448"><img src="assets/partner-4.png" alt="iListen"></div>
-          <div class="partner__body">
-            <p class="partner__text">iListen — partner of Healthy Aligned Living. Description coming soon.</p>
-            <a class="partner__link" href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a>
-          </div>
-        </article>
-        <article class="partner" tabindex="0">
-          <div class="partner__logo" style="--w:150px; --h:138px; --s:0.536"><img src="assets/partner-5.png" alt="Edmonton Seniors Centre"></div>
-          <div class="partner__body">
-            <p class="partner__text">Edmonton Seniors Centre — partner of Healthy Aligned Living. Description coming soon.</p>
-            <a class="partner__link" href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a>
-          </div>
-        </article>
-      </div>
-      <div class="slider__ctrls">
-        <button class="ctrl ctrl--white ctrl--prev" aria-label="Previous"><img src="assets/icon-gallery-arrow.svg" alt="" width="24" height="24"></button>
-        <button class="ctrl ctrl--white ctrl--next" aria-label="Next"><img src="assets/icon-gallery-arrow.svg" alt="" width="24" height="24"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ MAP ============ -->
-  <section class="map">
-    <iframe class="map__frame" src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d18966.691541045755!2d-113.57134291519542!3d53.54283453159443!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1s3Y%2C%20100th%20Ave%20Edmonton%20NW%2C%20Alberta%2C%20T5K%201J6%20!5e0!3m2!1sen!2sca!4v1795038014830!5m2!1sen!2sca" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Map"></iframe>
-    <div class="map__card">
-      <div class="map__details">
-        <div class="map__item"><p class="map__label">Our Address</p><p class="map__value">3Y, 100th Ave Edmonton NW, Alberta, T5K 1J6 (Inside Edmonton Seniors Centre)</p></div>
-        <div class="map__item"><p class="map__label">Our Phone Number:</p><p class="map__value map__value--phone">1-587-914-9199</p></div>
-      </div>
-      <a href="#" class="map__btn">Contact us</a>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <img class="footer__logo" src="assets/logo-footer.png" alt="Healthy Aligned Living" width="136" height="54">
-        <p class="footer__slogan">Empowering Youth. Building Brighter Futures.</p>
-        <p class="footer__charity">Charity no: 755498565 RR 0001</p>
-        <div class="footer__actions"><a href="#" class="fbtn fbtn--green">Donate</a><a href="#" class="fbtn fbtn--white">Volunteer</a></div>
-      </div>
-      <nav class="footer__nav" aria-label="Footer">
-        <div class="footer__col">
-          <div class="fgroup"><p class="fgroup__title">Get support</p><ul class="fgroup__links">
-            <li><a href="#">Find the Right Support</a></li><li><a href="#">Weekly group sessions</a></li><li><a href="#">Healing After Loss</a></li><li><a href="#">SMART Recovery groups for youth 18+</a></li><li><a href="#">Fitness &amp; Recreation for Healing</a></li><li><a href="#">Free haircuts</a></li><li><a href="#">Personal coaching &amp; peer mentorship</a></li><li><a href="#">Life Skills</a></li><li><a href="#">Justice System Referrals</a></li><li><a href="#">Guidance &amp; Referrals</a></li><li><a href="#">Community Events</a></li><li><a href="#">Urgent help</a></li>
-          </ul></div>
-        </div>
-        <div class="footer__col">
-          <div class="fgroup"><p class="fgroup__title">Learn &amp; Grow</p><ul class="fgroup__links">
-            <li><a href="#">H.A.L blog</a></li><li><a href="#">Youth Stories</a></li><li><a href="#">Podcast — Aligned Voices</a></li>
-          </ul></div>
-          <div class="fgroup"><p class="fgroup__title">Get to know us</p><ul class="fgroup__links">
-            <li><a href="#">About us</a></li><li><a href="#">Our Space</a></li><li><a href="#">Our Partners</a></li><li><a href="#">Impact &amp; Annual Reports</a></li><li><a href="#">Community Events</a></li><li><a href="#">For Parents &amp; Professionals</a></li><li><a href="#">Contact H.A.L</a></li>
-          </ul></div>
-        </div>
-        <div class="footer__col">
-          <div class="fgroup"><p class="fgroup__title">Get involved</p><ul class="fgroup__links">
-            <li><a href="#">Volunteer</a></li><li><a href="#">Become a Mentor</a></li><li><a href="#">Become a Partner</a></li>
-          </ul></div>
-          <div class="fgroup"><p class="fgroup__title">Shop</p><ul class="fgroup__links">
-            <li><a href="#">Merchandise</a></li><li><a href="#">My account</a></li><li><a href="#">Orders &amp; Delivery</a></li>
-          </ul></div>
-        </div>
-      </nav>
-      <div class="footer__contact">
-        <div class="fgroup"><p class="fgroup__title">Contact</p>
-          <ul class="fcontact">
-            <li><img src="assets/icon-pin.svg" alt="" width="20" height="20"><span>3Y, 100th Ave Edmonton NW, Alberta, T5K 1J6 (Inside Edmonton Seniors Centre)</span></li>
-            <li><img src="assets/icon-phone.svg" alt="" width="20" height="20"><a href="tel:15879149199">1-587-914-9199</a></li>
-            <li><img src="assets/icon-mail.svg" alt="" width="20" height="20"><a class="u" href="mailto:info@healthyalignedliving.com">info@healthyalignedliving.com</a></li>
+      <div class="footer-col footer-col--stack">
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Learn &amp; Grow</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">H.A.L blog</a></li>
+            <li><a href="#">Youth Stories</a></li>
+            <li><a href="#">Podcast — Aligned Voices</a></li>
           </ul>
         </div>
-        <div class="fsocial"><p class="fsocial__title">Social Media</p>
-          <div class="fsocial__links">
-            <a href="#" aria-label="Facebook"><img src="assets/icon-fb.svg" alt="" width="20" height="20"></a>
-            <a href="#" aria-label="Instagram"><img src="assets/icon-insta.svg" alt="" width="20" height="20"></a>
-            <a href="#" aria-label="TikTok"><img src="assets/icon-tiktok.svg" alt="" width="16" height="16"></a>
-          </div>
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Get to know us</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Our Space</a></li>
+            <li><a href="#">Our Partners</a></li>
+            <li><a href="#">Impact &amp; Annual Reports</a></li>
+            <li><a href="#">Community Events</a></li>
+            <li><a href="#">For Parents &amp; Professionals</a></li>
+            <li><a href="#contact" data-modal-open="contact">Contact H.A.L</a></li>
+          </ul>
         </div>
       </div>
-    </div>
-    <div class="footer__bottom">
-      <p>© 2026 healthyalignedliving.com, All Rights Reserved</p>
-      <div class="footer__legal"><a href="#">Terms of Use</a><a href="#">Privacy Policy</a></div>
-    </div>
-  </footer>
+      <div class="footer-col footer-col--stack">
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Get involved</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">Volunteer</a></li>
+            <li><a href="#">Become a Mentor</a></li>
+            <li><a href="#">Become a Partner</a></li>
+          </ul>
+        </div>
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Shop</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">Merchandise</a></li>
+            <li><a href="#">My account</a></li>
+            <li><a href="#">Orders &amp; Delivery</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
 
-  <script src="https://player.vimeo.com/api/player.js"></script>
-  <script src="script.js"></script>
-  <script src="v2.js"></script>
+    <div class="site-footer__contact">
+      <div class="footer-col__block">
+        <p class="footer-col__title t-h6">Contact</p>
+        <ul class="contact-list t-body-s">
+          <li class="contact-list__item contact-list__item--top"><span class="contact-list__icon"><img class="contact-list__pin" src="assets/icons/pin.svg" alt="" width="15" height="18"></span>3Y, 100th Ave Edmonton NW, Alberta, T5K 1J6 (Inside Edmonton Seniors Centre)</li>
+          <li class="contact-list__item"><span class="contact-list__icon"><img class="contact-list__phone" src="assets/icons/phone.svg" alt="" width="15" height="15"></span><a href="tel:15879149199">1-587-914-9199</a></li>
+          <li class="contact-list__item"><span class="contact-list__icon"><img class="contact-list__mail" src="assets/icons/mail.svg" alt="" width="17" height="15"></span><a class="contact-list__strong" href="mailto:info@healthyalignedliving.com">info@healthyalignedliving.com</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__social">
+        <p class="footer-col__title t-h6">Social Media</p>
+        <ul class="social-list">
+          <li><a class="social-link" href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="Facebook"><img src="assets/icons/facebook.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="TikTok"><img src="assets/icons/tiktok.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="Spotify"><img src="assets/icons/spotify.svg" alt="" width="20" height="20"></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="site-footer__divider"></div>
+    <div class="site-footer__row t-body-s">
+      <p class="site-footer__copy">© 2026 healthyalignedliving.com, All Rights Reserved</p>
+      <ul class="site-footer__legal">
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- =====================================================================
+     CONTACT MODAL (pop-up) — opened by [data-modal-open="contact"].
+     Items with data-modal-item appear one by one after the sheet rises (--i = order).
+     ===================================================================== -->
+<div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+  <div class="modal__overlay" aria-hidden="true"></div>
+  <div class="modal__sheet" data-lenis-prevent>
+    <button class="icon-btn modal__close" type="button" aria-label="Close" data-modal-close><img src="assets/icons/close.svg" alt="" width="20" height="20"></button>
+    <div class="modal__body">
+      <div class="modal__content">
+        <h2 class="modal__title t-h2" id="contact-modal-title" data-modal-item style="--i:0">Contact us</h2>
+        <form class="contact-form" action="#" novalidate>
+          <label class="form-field" data-modal-item style="--i:1">
+            <span class="form-field__label t-body-s">Your name *</span>
+            <input class="form-field__input" type="text" name="name" placeholder="Jane Smith" autocomplete="name" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:2">
+            <span class="form-field__label t-body-s">Your email *</span>
+            <input class="form-field__input" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:3">
+            <span class="form-field__label t-body-s">Your message *</span>
+            <textarea class="form-field__input" name="message" placeholder="Write your message here" required></textarea>
+          </label>
+          <label class="checkbox" data-modal-item style="--i:4">
+            <input class="checkbox__input" type="checkbox" name="terms" required>
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span>I accept the terms and conditions</span>
+          </label>
+          <button class="btn btn--primary" type="submit" data-modal-item style="--i:5">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/hal.js"></script>
 </body>
 </html>

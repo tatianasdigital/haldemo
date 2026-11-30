@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Become a Collaborator — Healthy Aligned Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/hal.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- HEADER (global) · Theme = Light -->
+<header class="site-header site-header--light" data-site-header>
+  <div class="site-header__start">
+    <a class="site-header__logo" href="./"><img class="theme-light" src="assets/img/logo-dark.svg" alt="Healthy Aligned Living" width="130" height="52"><img class="theme-dark" src="assets/img/logo.svg" alt="" width="130" height="52"></a>
+  </div>
+    <!-- Main navigation. Top-level items are NOT links: each one only opens its dropdown
+         (hover with a mouse; click / Enter / Space on touch and keyboard).
+         WordPress: every top-level item has its own dropdown — link list + optional promo card
+         (image, title, button). For now all five dropdowns share the same placeholder content. -->
+    <nav class="site-header__nav" aria-label="Main">
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-1">Get support<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-1">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="programs.html">All programs</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=recovery">Recovery &amp; Emotional Support</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=growth">Personal Growth &amp; Life Skills</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=health">Health &amp; Wellbeing</a></li>
+            <li><a class="nav-dropdown__link" href="programs.html?category=community">Community &amp; Practical Support</a></li>
+            <li><a class="nav-dropdown__link nav-dropdown__link--urgent" href="#">Urgent help<img src="assets/icons/flash.svg" alt="" width="12" height="16"></a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-get-support.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Find the right program</p>
+            <a class="btn btn--white promo-card__btn" href="programs.html">All programs</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-2">Learn &amp; Grow<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-2">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="#">HAL Blog</a></li>
+            <li><a class="nav-dropdown__link" href="#">Youth Stories</a></li>
+            <li><a class="nav-dropdown__link" href="#">Podcast — Aligned Voices</a></li>
+            <li><a class="nav-dropdown__link" href="#">RiseWell App</a></li>
+            <li><a class="nav-dropdown__link" href="#">Free Educational Resources</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-learn-grow.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Faces &amp; Stories</p>
+            <a class="btn btn--white promo-card__btn" href="#">Explore stories</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-3">Get to know us<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-3">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="#">About us</a></li>
+            <li><a class="nav-dropdown__link" href="#">Our Space</a></li>
+            <li><a class="nav-dropdown__link" href="collaboration.html">Our Collaborators</a></li>
+            <li><a class="nav-dropdown__link" href="#">Impact &amp; Annual Reports</a></li>
+            <li><a class="nav-dropdown__link" href="#">Community Events</a></li>
+            <li><a class="nav-dropdown__link" href="#">For Parents &amp; Professionals</a></li>
+            <li><a class="nav-dropdown__link" href="#contact" data-modal-open="contact">Contact us</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-get-to-know-us.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">It all starts with people</p>
+            <a class="btn btn--white promo-card__btn" href="#">Discover HAL</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-4">Get involved<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-4">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="index.html#donate">Donate</a></li>
+            <li><a class="nav-dropdown__link" href="#">Volunteer</a></li>
+            <li><a class="nav-dropdown__link" href="#">Become a Mentor</a></li>
+            <li><a class="nav-dropdown__link" href="collaboration.html">Become a Collaborator</a></li>
+            <li><a class="nav-dropdown__link" href="#contact" data-modal-open="contact">Contact us</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-get-involved.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Be part of something bigger</p>
+            <a class="btn btn--white promo-card__btn" href="#">Discover volunteering</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-nav-item>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-dropdown-5">Shop<svg class="nav-link__caret" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 10L8 15L8 5L13 10Z" fill="currentColor"/></svg></button>
+        <div class="nav-dropdown" id="nav-dropdown-5">
+          <ul class="nav-dropdown__links">
+            <li><a class="nav-dropdown__link" href="#">Our Merch</a></li>
+            <li><a class="nav-dropdown__link" href="#">HAL Book</a></li>
+            <li><a class="nav-dropdown__link" href="#">My Account</a></li>
+            <li><a class="nav-dropdown__link" href="#">Orders &amp; Delivery</a></li>
+          </ul>
+          <div class="promo-card">
+            <img class="promo-card__media" src="assets/img/nav-promo-shop.jpg" alt="" width="262" height="330">
+            <p class="promo-card__title t-h6">Shop &amp; Support HAL</p>
+            <a class="btn btn--white promo-card__btn" href="#">Visit our store</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  <div class="site-header__end">
+    <button class="icon-btn site-header__search" type="button" aria-label="Search"><img class="theme-light" src="assets/icons/search-dark.svg" alt="" width="20" height="20"><img class="theme-dark" src="assets/icons/search.svg" alt="" width="20" height="20"></button>
+    <a class="btn btn--primary" href="./#donate">Donate</a>
+  </div>
+    <div class="nav-overlay" aria-hidden="true"></div>
+</header>
+
+<main>
+
+  <!-- PAGE HERO (block) -->
+  <section class="page-hero" id="page-hero">
+    <div class="page-hero__titles">
+      <nav class="breadcrumbs" aria-label="Breadcrumbs">
+        <ol>
+          <li><a href="./">Home</a></li>
+          <li><a href="#">Get involved</a></li>
+          <li><span aria-current="page">Become a Collaborator</span></li>
+        </ol>
+      </nav>
+      <h1 class="page-hero__title t-h1" data-split>Together, We Can Make a Difference.</h1>
+      <p class="page-hero__subtitle t-body-m">Your collaboration can help empower young people, strengthen communities, and create brighter futures together.</p>
+    </div>
+    <div class="actions actions--tight">
+      <a class="btn btn--primary" href="#collaborate" data-modal-open="collaborate">Collaborate with us</a>
+      <a class="btn btn--secondary" href="#contact" data-modal-open="contact">Contact us</a>
+    </div>
+  </section>
+
+  <!-- PHOTO STRIP (block) — moves continuously from right to left -->
+  <section class="photo-strip" aria-label="Photos from HAL events">
+    <div class="photo-strip__viewport" data-marquee>
+      <ul class="photo-strip__track">
+        <li class="photo-strip__item photo-strip__item--tall"><img src="assets/img/photo-strip-1.jpg" alt=""></li>
+        <li class="photo-strip__item"><img src="assets/img/photo-strip-2.jpg" alt=""></li>
+        <li class="photo-strip__item photo-strip__item--tall"><img src="assets/img/photo-strip-3b.jpg" alt=""></li>
+        <li class="photo-strip__item"><img src="assets/img/photo-strip-4.jpg" alt=""></li>
+        <li class="photo-strip__item photo-strip__item--tall"><img src="assets/img/photo-strip-5.jpg" alt=""></li>
+        <li class="photo-strip__item"><img src="assets/img/photo-strip-6.jpg" alt=""></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INTRO STATEMENT (block) -->
+  <section class="intro-statement">
+    <div class="intro-statement__content">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Our vision</p>
+      <p class="intro-statement__text t-intro" data-split>At Healthy Aligned Living, we believe every young person deserves a brighter future. By partnering with us, you help create opportunities, provide essential resources, and strengthen our community.</p>
+    </div>
+  </section>
+
+  <!-- STATS (block) -->
+  <section class="stats">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Our impact</p>
+      <h2 class="section-head__title t-h2" data-split>HAL in Numbers</h2>
+    </div>
+    <div class="stats__row">
+      <div class="stat"><div class="stat__box"><div class="stat__fill"><p class="stat__value t-h3" data-count>99.9%</p></div></div><p class="stat__text t-body-m">Individuals dedicated to a better life</p></div>
+      <div class="stat"><div class="stat__box"><div class="stat__fill"><p class="stat__value t-h3" data-count>250+</p></div></div><p class="stat__text t-body-m">Addiction Recovery Touchpoints</p></div>
+      <div class="stat"><div class="stat__box"><div class="stat__fill"><p class="stat__value t-h3" data-count>350+</p></div></div><p class="stat__text t-body-m">Spiritual moments shared</p></div>
+      <div class="stat"><div class="stat__box"><div class="stat__fill"><p class="stat__value t-h3" data-count>720+</p></div></div><p class="stat__text t-body-m">Spiritual moments shared</p></div>
+    </div>
+  </section>
+
+  <!-- FEATURES ON IMAGE (block) · Cards = With text -->
+  <section class="features-on-image features-on-image--text" data-header-theme="dark">
+    <div class="features-on-image__bg" aria-hidden="true">
+      <img class="features-on-image__media features-on-image__media--top" src="assets/img/collab-why.jpg" alt="">
+    </div>
+    <div class="section-head">
+      <p class="section-label section-label--inverse"><span class="marker" aria-hidden="true"></span>Stronger together</p>
+      <h2 class="section-head__title t-h2" data-split>Why collaborate with us?</h2>
+    </div>
+    <ul class="features-on-image__tiles features-on-image__tiles--text" data-reveal>
+      <li class="feature-tile feature-tile--text"><h3 class="feature-tile__title t-h5">Community Impact</h3><p class="feature-tile__text t-body-m">Contribute to initiatives that address real needs in the local community.</p><span class="marker" aria-hidden="true"></span></li>
+      <li class="feature-tile feature-tile--text"><h3 class="feature-tile__title t-h5">Meaningful Engagement</h3><p class="feature-tile__text t-body-m">Give your employees opportunities to share their skills, knowledge, and experience.</p><span class="marker" aria-hidden="true"></span></li>
+      <li class="feature-tile feature-tile--text"><h3 class="feature-tile__title t-h5">Shared Values</h3><p class="feature-tile__text t-body-m">Demonstrate your organization's commitment to youth wellbeing and social responsibility.</p><span class="marker" aria-hidden="true"></span></li>
+    </ul>
+  </section>
+
+  <!-- CARD SHOWCASE (block) · Media Card, Type = Info — pinned horizontal scroll (see index.html) -->
+  <section class="cards cards--showcase" data-pin>
+    <div class="cards__pin">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Explore ways to get involved</p>
+      <h2 class="section-head__title t-h2" data-split>Ways to Collaborate</h2>
+    </div>
+    <div class="cards__track" data-pin-track>
+      <article class="media-card media-card--info">
+        <div class="media-card__details">
+          <h3 class="media-card__title t-h5">Business Collaboration</h3>
+          <p class="media-card__text t-body-m">Build lasting relationships through CSR initiatives and shared projects.</p>
+        </div>
+        <div class="media-card__media"><img class="media-card__image" src="assets/img/collab-business-2.jpg" alt=""></div>
+      </article>
+      <article class="media-card media-card--info">
+        <div class="media-card__details">
+          <h3 class="media-card__title t-h5">Community Engagement</h3>
+          <p class="media-card__text t-body-m">Collaborate on local initiatives, referrals, and shared community resources.</p>
+        </div>
+        <div class="media-card__media"><img class="media-card__image" src="assets/img/collab-community-2.jpg" alt=""></div>
+      </article>
+      <article class="media-card media-card--info">
+        <div class="media-card__details">
+          <h3 class="media-card__title t-h5">Employee Volunteering &amp; Skills-Based Support</h3>
+          <p class="media-card__text t-body-m">Share expertise through workshops, mentoring, and employee volunteering.</p>
+        </div>
+        <div class="media-card__media"><img class="media-card__image" src="assets/img/collab-volunteering-2.jpg" alt=""></div>
+      </article>
+      <article class="media-card media-card--info">
+        <div class="media-card__details">
+          <h3 class="media-card__title t-h5">In-Kind Donations</h3>
+          <p class="media-card__text t-body-m">Contribute school supplies, clothing, hygiene products, equipment, or professional services.</p>
+        </div>
+        <div class="media-card__media"><img class="media-card__image" src="assets/img/collab-in-kind-2.jpg" alt=""></div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <!-- CARD STACK (block) · Split Cards change while the page scrolls -->
+  <section class="card-stack" data-stack>
+    <div class="card-stack__pin">
+      <div class="section-head">
+        <p class="section-label"><span class="marker" aria-hidden="true"></span>Make an impact</p>
+        <h2 class="section-head__title t-h2" data-split>Sponsorship Opportunities</h2>
+      </div>
+      <div class="card-stack__stack">
+      <article class="split-card">
+        <div class="split-card__content">
+          <div class="split-card__main">
+            <p class="split-card__counter t-body-s">1 / 3</p>
+            <div class="split-card__details">
+              <h3 class="split-card__title t-h3">Sponsor a Backpack</h3>
+              <p class="split-card__text t-body-m">Help students start the school year prepared and confident. Sponsor backpacks filled with essential school supplies for young people who need them.</p>
+            </div>
+            <div class="actions actions--tight">
+              <a class="btn btn--primary" href="#">Sponsor a Backpack</a>
+              <a class="btn btn--secondary" href="#">Learn more</a>
+            </div>
+          </div>
+          <div class="checklist">
+            <h4 class="checklist__title t-h6">Your sponsorship can cover:</h4>
+            <ul class="checklist__items"><li class="checklist__item"><span class="marker" aria-hidden="true"></span>Backpacks</li><li class="checklist__item"><span class="marker" aria-hidden="true"></span>Notebooks and stationery</li><li class="checklist__item"><span class="marker" aria-hidden="true"></span>School supplies and learning materials</li></ul>
+          </div>
+        </div>
+        <div class="split-card__media"><img class="is-cropped" src="assets/img/sponsor-backpack.jpg" alt=""></div>
+      </article>
+      <article class="split-card">
+        <div class="split-card__content">
+          <div class="split-card__main">
+            <p class="split-card__counter t-body-s">2 / 3</p>
+            <div class="split-card__details">
+              <h3 class="split-card__title t-h3">Sponsor a Program</h3>
+              <p class="split-card__text t-body-m">Help fund educational, wellness, mentorship, and recovery-focused programs that support young people's development and wellbeing.</p>
+            </div>
+            <div class="actions actions--tight">
+              <a class="btn btn--primary" href="#">Sponsor a Program</a>
+              <a class="btn btn--secondary" href="#">Learn more</a>
+            </div>
+          </div>
+          <div class="checklist">
+            <h4 class="checklist__title t-h6">Your sponsorship can support:</h4>
+            <ul class="checklist__items"><li class="checklist__item"><span class="marker" aria-hidden="true"></span>Workshop materials and resources</li><li class="checklist__item"><span class="marker" aria-hidden="true"></span>Program delivery costs</li><li class="checklist__item"><span class="marker" aria-hidden="true"></span>Professional facilitators and instructors</li></ul>
+          </div>
+        </div>
+        <div class="split-card__media"><img class="is-cropped" src="assets/img/sponsor-program.jpg" alt=""></div>
+      </article>
+      <article class="split-card">
+        <div class="split-card__content">
+          <div class="split-card__main">
+            <p class="split-card__counter t-body-s">3 / 3</p>
+            <div class="split-card__details">
+              <h3 class="split-card__title t-h3">Sponsor a Community Event</h3>
+              <p class="split-card__text t-body-m">Help us organize events and activities that bring young people together, encourage social connections, and create positive experiences.</p>
+            </div>
+            <div class="actions actions--tight">
+              <a class="btn btn--primary" href="#">Sponsor an Event</a>
+              <a class="btn btn--secondary" href="#">Learn more</a>
+            </div>
+          </div>
+          <div class="checklist">
+            <h4 class="checklist__title t-h6">Your sponsorship can cover:</h4>
+            <ul class="checklist__items"><li class="checklist__item"><span class="marker" aria-hidden="true"></span>Venue and equipment</li><li class="checklist__item"><span class="marker" aria-hidden="true"></span>Food and refreshments</li><li class="checklist__item"><span class="marker" aria-hidden="true"></span>Activity materials and event supplies</li></ul>
+          </div>
+        </div>
+        <div class="split-card__media"><img class="is-cropped" src="assets/img/sponsor-event.jpg" alt=""></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STATEMENT (block) -->
+  <section class="intro-statement">
+    <div class="intro-statement__content">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Your contribution matters</p>
+      <p class="intro-statement__text t-intro" data-split>We appreciate our sponsors and are happy to discuss appropriate ways to recognize your organization's contribution, including website acknowledgment and event recognition.</p>
+    </div>
+  </section>
+
+  <!-- STEPS WITH IMAGE (block) -->
+  <section class="steps-image">
+    <div class="steps-image__media"><img src="assets/img/collab-steps.jpg" alt="Smiling young woman at a desk" style="object-position: 14% 50%"></div>
+    <div class="steps-image__content">
+      <div class="section-head section-head--side">
+        <p class="section-label"><span class="marker" aria-hidden="true"></span>From idea to impact</p>
+        <h2 class="section-head__title t-h2" data-split>How Does Collaboration Work?</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step__marker"><span class="step__number t-body-s">1</span><span class="step__line" aria-hidden="true"></span></div>
+          <div class="step__body"><h3 class="step__title t-h5">Get in Touch</h3><p class="step__text t-body-m">Fill out our collaboration inquiry form and tell us about your organization and your ideas.</p></div>
+        </li>
+        <li class="step">
+          <div class="step__marker"><span class="step__number t-body-s">2</span><span class="step__line" aria-hidden="true"></span></div>
+          <div class="step__body"><h3 class="step__title t-h5">Let's Connect</h3><p class="step__text t-body-m">Our team will contact you to discuss your interests, resources, and potential ways to collaborate.</p></div>
+        </li>
+        <li class="step">
+          <div class="step__marker"><span class="step__number t-body-s">3</span><span class="step__line" aria-hidden="true"></span></div>
+          <div class="step__body"><h3 class="step__title t-h5">Plan Our Collaboration</h3><p class="step__text t-body-m">Together, we'll agree on the goals, responsibilities, and details of our collaboration.</p></div>
+        </li>
+        <li class="step">
+          <div class="step__marker"><span class="step__number t-body-s">4</span><span class="step__line" aria-hidden="true"></span></div>
+          <div class="step__body"><h3 class="step__title t-h5">Make an Impact</h3><p class="step__text t-body-m">Put our plans into action and start creating positive change for young people in our community.</p></div>
+        </li>
+      </ol>
+      <div class="actions actions--tight">
+        <a class="btn btn--primary" href="#collaborate" data-modal-open="collaborate">Collaborate with us</a>
+        <a class="btn btn--white" href="#contact" data-modal-open="contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO CAROUSEL (block) -->
+  <section class="logo-carousel" id="logo-carousel">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>Our friends &amp; allies</p>
+      <h2 class="section-head__title t-h2" data-split>Our Collaborators</h2>
+    </div>
+    <div class="logo-carousel__viewport" data-marquee>
+      <ul class="logo-carousel__track">
+        <li class="logo-card"><img src="assets/img/partner-1.png" alt="Edmonton Elks" style="width:15.8rem;height:9.2rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-2.png" alt="Anderson Career Training Institute" style="width:15rem;height:5.6rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-3.png" alt="ECVO" style="width:15rem;height:8.4rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-4.png" alt="Partner" style="width:15rem;height:8.4rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-5.png" alt="iListen" style="width:12.8rem;height:16.5rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-6.png" alt="Edmonton Seniors Centre" style="width:15rem;height:13.8rem"></li>
+        <li class="logo-card"><img src="assets/img/partner-7.png" alt="Edmonton Elks" style="width:15.8rem;height:9.2rem"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ (block) -->
+  <section class="faq" id="faq">
+    <div class="section-head">
+      <p class="section-label"><span class="marker" aria-hidden="true"></span>FAQ</p>
+      <h2 class="section-head__title t-h2" data-split>Have questions?</h2>
+    </div>
+    <div class="faq__list">
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-1">
+          <span class="faq-item__question t-h6">What types of organizations can collaborate with HAL?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-1" hidden><p class="faq-item__answer t-body-m">We welcome businesses, corporations, nonprofit organizations, educational institutions, healthcare providers, foundations, and community groups that share our commitment to supporting young people.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-2">
+          <span class="faq-item__question t-h6">Do we need to make a financial contribution to become a collaborator?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-2" hidden><p class="faq-item__answer t-body-m">No. You can support HAL in many ways: through volunteering, sharing expertise, in-kind donations, or joint community projects.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-3">
+          <span class="faq-item__question t-h6">Can we choose which program or initiative to support?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-3" hidden><p class="faq-item__answer t-body-m">Yes. We will talk about your interests and find the program or initiative that fits your organization best.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-4">
+          <span class="faq-item__question t-h6">Can our employees volunteer with HAL?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-4" hidden><p class="faq-item__answer t-body-m">Yes. Employees can help at events, lead workshops, or share their skills and experience with young people.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__header" type="button" aria-expanded="false" aria-controls="faq-5">
+          <span class="faq-item__question t-h6">Will our organization be recognized for its contribution?</span>
+          <img class="faq-item__icon" src="assets/icons/caret.svg" alt="" width="20" height="20">
+        </button>
+        <div class="faq-item__panel" id="faq-5" hidden><p class="faq-item__answer t-body-m">Yes. We are happy to discuss ways to recognize your contribution, including website acknowledgment and event recognition.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER (global) -->
+<footer class="site-footer" id="footer" data-header-theme="dark">
+  <div class="site-footer__top">
+    <div class="site-footer__brand">
+      <div class="site-footer__message">
+        <a class="site-header__logo" href="./"><img src="assets/img/logo.svg" alt="Healthy Aligned Living" width="130" height="52"></a>
+        <p class="site-footer__slogan t-h4">Empowering Youth. Building Brighter Futures.</p>
+        <p class="t-body-s">Charity no: 755498565 RR 0001</p>
+      </div>
+      <a class="btn btn--primary" href="#donate">Donate</a>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div class="footer-col">
+        <p class="footer-col__title t-h6">Get support</p>
+        <ul class="footer-col__links t-body-s">
+          <li><a href="#">Find the Right Support</a></li>
+          <li><a href="#">Weekly group sessions</a></li>
+          <li><a href="#">Healing After Loss</a></li>
+          <li><a href="#">SMART Recovery groups for youth 18+</a></li>
+          <li><a href="#">Fitness &amp; Recreation for Healing</a></li>
+          <li><a href="#">Free haircuts</a></li>
+          <li><a href="#">Personal coaching &amp; peer mentorship</a></li>
+          <li><a href="#">Life Skills</a></li>
+          <li><a href="#">Justice System Referrals</a></li>
+          <li><a href="#">Guidance &amp; Referrals</a></li>
+          <li><a href="#">Community Events</a></li>
+          <li><a class="footer-col__accent" href="#">Urgent help<img src="assets/icons/flash.svg" alt="" width="12" height="16"></a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col--stack">
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Learn &amp; Grow</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">H.A.L blog</a></li>
+            <li><a href="#">Youth Stories</a></li>
+            <li><a href="#">Podcast — Aligned Voices</a></li>
+          </ul>
+        </div>
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Get to know us</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Our Space</a></li>
+            <li><a href="#">Our Partners</a></li>
+            <li><a href="#">Impact &amp; Annual Reports</a></li>
+            <li><a href="#">Community Events</a></li>
+            <li><a href="#">For Parents &amp; Professionals</a></li>
+            <li><a href="#contact" data-modal-open="contact">Contact H.A.L</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-col footer-col--stack">
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Get involved</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">Volunteer</a></li>
+            <li><a href="#">Become a Mentor</a></li>
+            <li><a href="#">Become a Partner</a></li>
+          </ul>
+        </div>
+        <div class="footer-col__block">
+          <p class="footer-col__title t-h6">Shop</p>
+          <ul class="footer-col__links t-body-s">
+            <li><a href="#">Merchandise</a></li>
+            <li><a href="#">My account</a></li>
+            <li><a href="#">Orders &amp; Delivery</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="site-footer__contact">
+      <div class="footer-col__block">
+        <p class="footer-col__title t-h6">Contact</p>
+        <ul class="contact-list t-body-s">
+          <li class="contact-list__item contact-list__item--top"><span class="contact-list__icon"><img class="contact-list__pin" src="assets/icons/pin.svg" alt="" width="15" height="18"></span>3Y, 100th Ave Edmonton NW, Alberta, T5K 1J6 (Inside Edmonton Seniors Centre)</li>
+          <li class="contact-list__item"><span class="contact-list__icon"><img class="contact-list__phone" src="assets/icons/phone.svg" alt="" width="15" height="15"></span><a href="tel:15879149199">1-587-914-9199</a></li>
+          <li class="contact-list__item"><span class="contact-list__icon"><img class="contact-list__mail" src="assets/icons/mail.svg" alt="" width="17" height="15"></span><a class="contact-list__strong" href="mailto:info@healthyalignedliving.com">info@healthyalignedliving.com</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__social">
+        <p class="footer-col__title t-h6">Social Media</p>
+        <ul class="social-list">
+          <li><a class="social-link" href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="Facebook"><img src="assets/icons/facebook.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="TikTok"><img src="assets/icons/tiktok.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt="" width="20" height="20"></a></li>
+          <li><a class="social-link" href="#" aria-label="Spotify"><img src="assets/icons/spotify.svg" alt="" width="20" height="20"></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="site-footer__divider"></div>
+    <div class="site-footer__row t-body-s">
+      <p class="site-footer__copy">© 2026 healthyalignedliving.com, All Rights Reserved</p>
+      <ul class="site-footer__legal">
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- =====================================================================
+     CONTACT MODAL (pop-up) — opened by [data-modal-open="contact"].
+     Items with data-modal-item appear one by one after the sheet rises (--i = order).
+     ===================================================================== -->
+<div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+  <div class="modal__overlay" aria-hidden="true"></div>
+  <div class="modal__sheet" data-lenis-prevent>
+    <button class="icon-btn modal__close" type="button" aria-label="Close" data-modal-close><img src="assets/icons/close.svg" alt="" width="20" height="20"></button>
+    <div class="modal__body">
+      <div class="modal__content">
+        <h2 class="modal__title t-h2" id="contact-modal-title" data-modal-item style="--i:0">Contact us</h2>
+        <form class="contact-form" action="#" novalidate>
+          <label class="form-field" data-modal-item style="--i:1">
+            <span class="form-field__label t-body-s">Your name *</span>
+            <input class="form-field__input" type="text" name="name" placeholder="Jane Smith" autocomplete="name" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:2">
+            <span class="form-field__label t-body-s">Your email *</span>
+            <input class="form-field__input" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:3">
+            <span class="form-field__label t-body-s">Your message *</span>
+            <textarea class="form-field__input" name="message" placeholder="Write your message here" required></textarea>
+          </label>
+          <label class="checkbox" data-modal-item style="--i:4">
+            <input class="checkbox__input" type="checkbox" name="terms" required>
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span>I accept the terms and conditions</span>
+          </label>
+          <button class="btn btn--primary" type="submit" data-modal-item style="--i:5">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     COLLABORATE WITH US MODAL (pop-up) — opened by [data-modal-open="collaborate"].
+     Same modal and motion as Contact. Type of organization uses the custom Select (Dropdown).
+     ===================================================================== -->
+<div class="modal" id="collaborate-modal" role="dialog" aria-modal="true" aria-labelledby="collaborate-modal-title" hidden>
+  <div class="modal__overlay" aria-hidden="true"></div>
+  <div class="modal__sheet" data-lenis-prevent>
+    <button class="icon-btn modal__close" type="button" aria-label="Close" data-modal-close><img src="assets/icons/close.svg" alt="" width="20" height="20"></button>
+    <div class="modal__body">
+      <div class="modal__content">
+        <div class="modal__top">
+          <h2 class="modal__title t-h2" id="collaborate-modal-title" data-modal-item style="--i:0">Collaborate<br>with us</h2>
+          <p class="modal__lead t-body-m" data-modal-item style="--i:1">Interested in collaborating with HAL? Tell us a little about yourself and how we could work together.</p>
+        </div>
+        <form class="contact-form" action="#" novalidate>
+          <label class="form-field" data-modal-item style="--i:2">
+            <span class="form-field__label t-body-s">Your name *</span>
+            <input class="form-field__input" type="text" name="name" placeholder="Jane Smith" autocomplete="name" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:3">
+            <span class="form-field__label t-body-s">Organization name *</span>
+            <input class="form-field__input" type="text" name="organization" placeholder="Company or organization" autocomplete="organization" required>
+          </label>
+          <div class="form-field" data-modal-item style="--i:4">
+            <span class="form-field__label t-body-s" id="collab-type-label">Type of organization *</span>
+            <!-- Select (Dropdown): button + listbox. The chosen value goes to the hidden input. -->
+            <div class="select" data-select data-required>
+              <input type="hidden" name="organization_type" value="">
+              <button class="form-field__input select__button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="collab-type-label collab-type-value">
+                <span class="select__value is-placeholder" id="collab-type-value" data-placeholder="Select your organization type">Select your organization type</span>
+                <img class="select__arrow" src="assets/icons/select-arrow.svg" alt="" width="20" height="20">
+              </button>
+              <ul class="select__menu" role="listbox" tabindex="-1" aria-labelledby="collab-type-label">
+                <li class="select__option" role="option" id="collab-type-1" data-value="business" aria-selected="false"><span>Business or company</span></li>
+                <li class="select__option" role="option" id="collab-type-2" data-value="nonprofit" aria-selected="false"><span>Nonprofit or charity</span></li>
+                <li class="select__option" role="option" id="collab-type-3" data-value="education" aria-selected="false"><span>School, college or university</span></li>
+                <li class="select__option" role="option" id="collab-type-4" data-value="government" aria-selected="false"><span>Government or public agency</span></li>
+                <li class="select__option" role="option" id="collab-type-5" data-value="health" aria-selected="false"><span>Health or social services</span></li>
+                <li class="select__option" role="option" id="collab-type-6" data-value="community" aria-selected="false"><span>Community group or association</span></li>
+                <li class="select__option" role="option" id="collab-type-7" data-value="faith" aria-selected="false"><span>Faith-based organization</span></li>
+                <li class="select__option" role="option" id="collab-type-8" data-value="other" aria-selected="false"><span>Other</span></li>
+              </ul>
+            </div>
+          </div>
+          <label class="form-field" data-modal-item style="--i:5">
+            <span class="form-field__label t-body-s">Your email *</span>
+            <input class="form-field__input" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+          </label>
+          <label class="form-field" data-modal-item style="--i:6">
+            <span class="form-field__label t-body-s">Your phone number</span>
+            <input class="form-field__input" type="tel" name="phone" placeholder="(000) 000-0000" autocomplete="tel" inputmode="tel">
+          </label>
+          <label class="form-field" data-modal-item style="--i:7">
+            <span class="form-field__label t-body-s">How would you like to collaborate with HAL?</span>
+            <textarea class="form-field__input" name="message" placeholder="Write your message here"></textarea>
+          </label>
+          <label class="checkbox" data-modal-item style="--i:8">
+            <input class="checkbox__input" type="checkbox" name="terms" required>
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span>I accept the terms and conditions</span>
+          </label>
+          <button class="btn btn--primary" type="submit" data-modal-item style="--i:9">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/hal.js"></script>
+</body>
+</html>
