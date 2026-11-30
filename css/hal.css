@@ -30,6 +30,7 @@
   --illustration-bg: #d3efde;      /* Illustration Card background (not a variable in Figma yet) */
   --field-border: #c2c2c2;         /* donation form fields (not a variable in Figma yet) */
   --placeholder: #808080;
+  --neutral-300: #c8c6bc;          /* neutral/300: icon button hover line on light backgrounds */
   --neutral-100: #eceae4;          /* neutral/100: nav background on light header, button/secondary/bg */
   --text-tertiary: #6b6b6b;        /* text/tertiary: breadcrumbs, gallery caption description */
   --text-caption: var(--text-tertiary);
@@ -288,7 +289,13 @@ input { font: inherit; }
 .site-header .theme-dark { opacity: 0; }
 .site-header.on-dark .theme-dark { opacity: 1; }
 .site-header.on-dark .theme-light { opacity: 0; }
-.site-header.on-dark .site-header__search { border-color: var(--bg-line); }
+.site-header.on-dark .site-header__search { border-color: rgba(255, 255, 255, .2); }   /* icon-button/outline/border: white 20% */
+/* Hover (Icon Outline Button, Figma 159-595): on light backgrounds (Type=Inverse) the line becomes
+   neutral/300 #C8C6BC; on dark backgrounds (Type=Default) it becomes solid white. */
+@media (hover: hover) {
+  .site-header__search:hover { border-color: var(--neutral-300); }
+  .site-header.on-dark .site-header__search:hover { border-color: var(--neutral-0); }
+}
 .site-header__logo .theme-dark { top: 0; left: .1rem; }
 /* Navigation pill: white; over light sections it also gets the thin line so it doesn't melt into the page */
 .site-header:not(.on-dark) .site-header__nav { box-shadow: inset 0 0 0 1px var(--stroke-line); }
